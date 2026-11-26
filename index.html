@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#16a34a" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>New Order — Trust Express</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="mesh-blob blob-1" aria-hidden="true"></div>
+  <div class="mesh-blob blob-2" aria-hidden="true"></div>
+  <div class="mesh-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Boot loader -->
+  <div class="boot" id="boot">
+    <div class="boot-mark"></div>
+    <div class="boot-dots">
+      <div class="boot-dot"></div>
+      <div class="boot-dot"></div>
+      <div class="boot-dot"></div>
+    </div>
+  </div>
+
+  <!-- Form screen -->
+  <div id="form-screen" hidden>
+    <header class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-top">
+        <div class="hero-tag">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <span data-i18n="fastDelivery">Fast delivery</span>
+        </div>
+        <button type="button" class="lang-trigger" id="langTrigger" aria-label="Change language">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="langTriggerLabel">EN</span>
+        </button>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-greeting" id="greeting">Hi there 👋</div>
+        <h1 data-i18n="newOrder">New order</h1>
+        <p data-i18n="sendParcel">Send a parcel anywhere in Ethiopia</p>
+      </div>
+    </header>
+
+    <!-- Form progress tracker -->
+    <div class="form-progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-pct" id="progressPct">0%</div>
+      <div class="progress-steps">
+        <div class="step step-1" data-step="receiver">
+          <div class="step-mark">1</div>
+          <span data-i18n="stepReceiver">Receiver</span>
+        </div>
+        <div class="step step-2" data-step="package">
+          <div class="step-mark">2</div>
+          <span data-i18n="stepPackage">Package</span>
+        </div>
+        <div class="step step-3" data-step="location">
+          <div class="step-mark">3</div>
+          <span data-i18n="stepLocation">Location</span>
+        </div>
+        <div class="step step-4" data-step="photo">
+          <div class="step-mark">4</div>
+          <span data-i18n="stepPhoto">Photo</span>
+        </div>
+        <div class="step step-5" data-step="payment">
+          <div class="step-mark">5</div>
+          <span data-i18n="stepPayment">Payment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-wrap">
+      <form id="order-form" class="form" novalidate>
+
+        <!-- Receiver -->
+        <div class="card" data-card="receiver" data-step="1">
+          <div class="card-head">
+            <div class="card-emoji" data-tint="green">👤</div>
+            <div class="card-titles">
+              <div class="card-title" data-i18n="receiver">Receiver</div>
+              <div class="card-sub" data-i18n="whoReceives">Who receives the package?</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-receiverName">
+            <label for="receiverName" data-i18n="fullName">Full name</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input id="receiverName" name="receiverName" type="text" required
+                minlength="2" maxlength="100"
+                placeholder="e.g. Abebe Kebede" autocomplete="name"
+                data-i18n-placeholder="namePlaceholder" />
+              <span class="field-valid-mark">✓</span>
+            </div>
+          </div>
+
+          <div class="field" id="f-receiverPhone">
+            <label for="receiverPhone" data-i18n="phoneNumber">Phone number</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.87a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.21-1.27a2 2 0 0 1 2.11-.45c.91.35 1.87.59 2.87.72A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <input id="receiverPhone" name="receiverPhone" type="tel" required
+                pattern="^(\+?251|0)?9\d{8}$"
+                placeholder="e.g. 0912345678" autocomplete="tel" inputmode="numeric"
+                data-i18n-placeholder="phonePlaceholder" />
+              <span class="field-valid-mark">✓</span>
+            </div>
+            <div class="phone-hint" data-i18n="phoneHint">Ethiopian format: 09XXXXXXX</div>
+          </div>
+        </div>
+
+        <!-- Package -->
+        <div class="card" data-card="package" data-step="2">
+          <div class="card-head">
+            <div class="card-emoji" data-tint="blue">📦</div>
+            <div class="card-titles">
+              <div class="card-title" data-i18n="package">Package</div>
+              <div class="card-sub" data-i18n="whatsInside">What's inside the box?</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-itemDescription">
+            <label for="itemDescription" data-i18n="description">Description</label>
+            <textarea id="itemDescription" name="itemDescription" required
+              minlength="2" maxlength="255" rows="3"
+              placeholder="e.g. Documents, shoes, mobile phone…"
+              data-i18n-placeholder="descriptionPlaceholder"></textarea>
+            <span class="field-valid-mark">✓</span>
+          </div>
+
+          <div class="field" id="f-weightKg">
+            <label for="weightKg" data-i18n="weight">Weight</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                <path d="M6 9a6 6 0 0 0 12 0"/>
+                <path d="M3 9h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/>
+              </svg>
+              <input id="weightKg" name="weightKg" type="number" required
+                min="0.01" max="5000" step="0.01"
+                placeholder="e.g. 1.5" inputmode="decimal"
+                data-i18n-placeholder="weightPlaceholder" />
+              <span class="field-valid-mark">✓</span>
+              <span class="input-suffix">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="card" data-card="location" data-step="3">
+          <div class="card-head">
+            <div class="card-emoji" data-tint="amber">📍</div>
+            <div class="card-titles">
+              <div class="card-title" data-i18n="pickupLocation">Pickup location</div>
+              <div class="card-sub" data-i18n="whereCollect">Where should we collect it?</div>
+            </div>
+            <span class="card-tag" data-i18n="optional">Optional</span>
+          </div>
+
+          <button type="button" class="loc-btn" id="locBtn" data-i18n="shareLocation">📍 Share location</button>
+          <div class="loc-status" id="locStatus" data-i18n="locationNotShared">Not shared — we'll use your saved address</div>
+
+          <div class="divider"><span data-i18n="or">or</span></div>
+
+          <div class="field" id="f-senderAddress">
+            <label for="senderAddress" data-i18n="typeAddress">Type pickup address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              <input id="senderAddress" name="senderAddress" type="text"
+                maxlength="255" placeholder="e.g. Bole, Addis Ababa"
+                data-i18n-placeholder="addressPlaceholder" />
+              <span class="field-valid-mark">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="card" data-card="photo" data-step="4">
+          <div class="card-head">
+            <div class="card-emoji" data-tint="purple">📸</div>
+            <div class="card-titles">
+              <div class="card-title" data-i18n="photoOfItem">Photo of item</div>
+              <div class="card-sub" data-i18n="helpsCouriers">Helps couriers identify it</div>
+            </div>
+            <span class="card-tag" data-i18n="optional">Optional</span>
+          </div>
+
+          <label class="photo-zone" for="photoInput">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <div class="photo-zone-icon">📷</div>
+            <div class="photo-zone-text">
+              <strong id="photoName" data-i18n="tapToAdd">Tap to add a photo</strong>
+              <small data-i18n="fileHint">JPG, PNG • Max 5 MB</small>
+            </div>
+            <div class="photo-actions">
+              <button type="button" class="photo-btn remove" id="photoRemove" title="Remove" hidden>
+                ✕
+              </button>
+            </div>
+          </label>
+          <img id="photoPreview" alt="Preview" class="photo-preview" />
+        </div>
+
+        <!-- Payment -->
+        <div class="card" data-card="payment" data-step="5">
+          <div class="card-head">
+            <div class="card-emoji" data-tint="rose">💵</div>
+            <div class="card-titles">
+              <div class="card-title" data-i18n="payment">Payment</div>
+              <div class="card-sub" data-i18n="whoPays">Who pays the delivery fee?</div>
+            </div>
+          </div>
+
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="paymentParty" value="SENDER" checked />
+              <span class="radio-box"></span>
+              <span class="radio-label">
+                <strong data-i18n="iPay">I pay</strong>
+                <small data-i18n="payOnDelivery">Pay on delivery</small>
+              </span>
+              <span class="radio-icon">💳</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="paymentParty" value="RECEIVER" />
+              <span class="radio-box"></span>
+              <span class="radio-label">
+                <strong data-i18n="receiverPays">Receiver pays</strong>
+                <small data-i18n="collectAtDropoff">Collect at drop-off</small>
+              </span>
+              <span class="radio-icon">📦</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="error" id="error" hidden></div>
+
+        <div class="form-footer">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="encryptedSecure">Your details are encrypted & secure</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- MainButton hint area -->
+    <div class="tg-main-button-hint" aria-hidden="true"></div>
+  </div>
+
+  <!-- Success screen -->
+  <div id="success-screen" class="success-screen" hidden>
+    <div class="pull-handle" aria-hidden="true"></div>
+    <div class="confetti" aria-hidden="true"><canvas id="confettiCanvas"></canvas></div>
+    <div class="success-burst" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h2 data-i18n="orderCreated">Order created!</h2>
+    <p class="success-sub" data-i18n="parcelOnWay">Your parcel is on its way 🎉</p>
+    <div class="success-detail" id="success-detail"></div>
+    <button type="button" class="copy-btn" id="copyBtn" data-i18n="copyTracking">
+      Copy tracking number
+    </button>
+  </div>
+
+  <!-- Language picker modal -->
+  <div class="lang-modal" id="langModal" hidden>
+    <div class="lang-backdrop" id="langBackdrop"></div>
+    <div class="lang-card" role="dialog" aria-modal="true">
+      <div class="lang-card-title" data-i18n="chooseLanguage">Choose language</div>
+      <div class="lang-options">
+        <button type="button" class="lang-option" data-lang="en">
+          <span class="lang-name">English</span>
+          <span class="lang-code">EN</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="am">
+          <span class="lang-name">አማርኛ</span>
+          <span class="lang-code">አማ</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="om">
+          <span class="lang-name">Afaan Oromoo</span>
+          <span class="lang-code">OM</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="ti">
+          <span class="lang-name">ትግርኛ</span>
+          <span class="lang-code">ትግ</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="so">
+          <span class="lang-name">Soomaali</span>
+          <span class="lang-code">SO</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
