@@ -119,12 +119,25 @@
               </svg>
               <input id="receiverPhone" name="receiverPhone" type="tel"
                 pattern="^(\+?251|0)?9\d{8}$"
-                placeholder="Optional" autocomplete="tel" inputmode="numeric"
+                placeholder="Enter phone number" autocomplete="tel" inputmode="numeric" required
                 data-i18n-placeholder="phonePlaceholder" />
               <span class="field-valid-mark">✓</span>
             </div>
             <div class="phone-hint" data-i18n="phoneHint">Include country code if needed</div>
           </div>
+
+        <div class="field receiver-delivery-address" id="f-receiverAddress">
+          <label for="receiverAddress" data-i18n="deliveryAddress">Delivery address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <input id="receiverAddress" name="receiverAddress" type="text" required
+              minlength="3" maxlength="255" placeholder="Enter receiver delivery address"
+              autocomplete="street-address" data-i18n-placeholder="deliveryAddressPlaceholder" />
+          </div>
+        </div>
         </div>
 
         <!-- Package -->
@@ -172,7 +185,6 @@
               <div class="card-title" data-i18n="pickupLocation">Pickup location</div>
               <div class="card-sub" data-i18n="whereCollect">Where should we collect it?</div>
             </div>
-            <span class="card-tag" data-i18n="optional">Optional</span>
           </div>
 
           <button type="button" class="loc-btn" id="locBtn" data-i18n="shareLocation">📍 Share location</button>
@@ -278,6 +290,26 @@
           </div>
         </div>
       </form>
+    </div>
+
+    <div class="order-confirm" id="orderConfirm" hidden>
+      <div class="order-confirm-backdrop" id="orderConfirmBackdrop"></div>
+      <section class="order-confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="orderConfirmTitle" aria-describedby="orderConfirmText orderConfirmScan orderConfirmUpdates" tabindex="-1">
+        <div class="order-confirm-icon" aria-hidden="true">📦</div>
+        <h2 id="orderConfirmTitle" data-i18n="confirmOrderTitle">Confirm your order</h2>
+        <p id="orderConfirmText" data-i18n="confirmOrderText">Trust Express will contact you or assign a delivery driver.</p>
+        <p id="orderConfirmScan" data-i18n="confirmOrderScan">For fraud prevention, only the assigned driver should scan this order. You should be notified when a scan is recorded.</p>
+        <p id="orderConfirmUpdates" data-i18n="confirmOrderUpdates">The receiver phone is required for SMS or Telegram updates, where available.</p>
+        <div class="order-confirm-contact">
+          <strong data-i18n="supportContact">Questions? Contact Trust Express</strong>
+          <a href="tel:+251956309313">+251 956 309 313</a>
+          <a href="mailto:yades.dev@gmail.com">yades.dev@gmail.com</a>
+        </div>
+        <div class="order-confirm-actions">
+          <button type="button" class="order-confirm-cancel" id="orderConfirmCancel" data-i18n="cancel">Cancel</button>
+          <button type="button" class="order-confirm-submit" id="orderConfirmSubmit" data-i18n="confirmCreate">Confirm and create order</button>
+        </div>
+      </section>
     </div>
 
     <!-- MainButton hint area -->

@@ -103,7 +103,9 @@ const I18N = {
     fullName: 'Full name',
     namePlaceholder: 'Enter full name',
     phoneNumber: 'Phone number',
-    phonePlaceholder: 'Optional',
+    phonePlaceholder: 'Enter phone number',
+    deliveryAddress: 'Delivery address',
+    deliveryAddressPlaceholder: 'Enter receiver delivery address',
     package: 'Package',
     whatsInside: "What's inside the box?",
     description: 'Description',
@@ -136,7 +138,7 @@ const I18N = {
     stepPayment: 'Payment',
     phoneHint: 'Include country code if needed',
     orderCreated: 'Order created!',
-    parcelOnWay: 'Your parcel is on its way 🎉',
+    parcelOnWay: 'Trust Express will call you or assign a delivery driver.',
     tracking: 'Tracking',
     fee: 'Fee',
     copyTracking: 'Copy tracking number',
@@ -145,6 +147,13 @@ const I18N = {
     close: 'Close',
     notInTelegram: 'This form only works inside Telegram. Open the bot and tap "New order".',
     chooseLanguage: 'Choose language',
+    confirmOrderTitle: 'Confirm your order',
+    confirmOrderText: 'Trust Express will call you or automatically assign a delivery driver.',
+    confirmOrderScan: 'For fraud prevention, only the assigned driver should scan this order. The tracking system should verify the driver and tell you who scanned it and when.',
+    confirmOrderUpdates: 'The receiver phone is required for SMS or Telegram updates, where available.',
+    supportContact: 'Questions? Contact Trust Express',
+    cancel: 'Cancel',
+    confirmCreate: 'Confirm and create order',
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
     getting: '⏳ Getting…',
@@ -157,6 +166,8 @@ const I18N = {
     copiedToast: '✓ Copied to clipboard',
     errName: 'Receiver name must be at least 2 characters',
     errPhone: 'Enter a valid Ethiopian phone number',
+    errDeliveryAddress: 'Enter the receiver delivery address',
+    errPickupLocation: 'Share your pickup location or enter its address',
     errItem: 'Describe the item (at least 2 characters)',
     errWeight: 'Weight must be between 0.01 and 5000 kg',
     errGeneric: 'Failed to create order',
@@ -171,7 +182,9 @@ const I18N = {
     fullName: 'ሙሉ ስም',
     namePlaceholder: 'ሙሉ ስም ያስገቡ',
     phoneNumber: 'የስልክ ቁጥር',
-    phonePlaceholder: 'አማራጭ',
+    phonePlaceholder: 'የስልክ ቁጥር ያስገቡ',
+    deliveryAddress: 'የማድረሻ አድራሻ',
+    deliveryAddressPlaceholder: 'የተቀባዩን የማድረሻ አድራሻ ያስገቡ',
     package: 'ፓኬጅ',
     whatsInside: 'በሳጥኑ ውስጥ ምን አለ?',
     description: 'መግለጫ',
@@ -204,7 +217,7 @@ const I18N = {
     stepPayment: 'ክፍሊት',
     phoneHint: 'ካስፈለገ የአገር መለያ ያካትቱ',
     orderCreated: 'ትዕዛዝ ተፈጥሯል!',
-    parcelOnWay: 'ፓርሴልዎ በመንገድ ላይ ነው 🎉',
+    parcelOnWay: 'ትረስት ኤክስፕረስ ይደውልልዎታል ወይም የማድረሻ ሹፌር ይመድባል።',
     tracking: 'ክትትል',
     fee: 'ክፍያ',
     copyTracking: 'የክትትል ቁጥር ቅዳ',
@@ -213,6 +226,13 @@ const I18N = {
     close: 'ዝጋ',
     notInTelegram: 'ይህ ቅጽ የሚሰራው በቴሌግራም ውስጥ ብቻ ነው። ቦቱን ከፍተው \"አዲስ ትዕዛዝ\" ይጫኑ።',
     chooseLanguage: 'ቋንቋ ይምረጡ',
+    confirmOrderTitle: 'ትዕዛዝዎን ያረጋግጡ',
+    confirmOrderText: 'ትረስት ኤክስፕረስ ይደውልልዎታል ወይም የማድረሻ ሹፌር በራስ-ሰር ይመድባል።',
+    confirmOrderScan: 'ማጭበርበርን ለመከላከል የተመደበው ሹፌር ብቻ ትዕዛዙን መቃኘት አለበት። ስርዓቱ ሹፌሩን አረጋግጦ ማን እንደቃኘውና መቼ እንደተቃኘ ማሳወቅ አለበት።',
+    confirmOrderUpdates: 'ተቀባዩ በኤስኤምኤስ ወይም በቴሌግራም ማሳወቂያ እንዲደርሰው ስልኩ ያስፈልጋል።',
+    supportContact: 'ጥያቄ አለዎት? ትረስት ኤክስፕረስን ያግኙ',
+    cancel: 'ይቅር',
+    confirmCreate: 'አረጋግጥ እና ትዕዛዝ ፍጠር',
     switchToLight: 'ወደ ብርሃን ሁነታ ቀይር',
     switchToDark: 'ወደ ጨለማ ሁነታ ቀይር',
     getting: '⏳ በማግኘት ላይ…',
@@ -225,6 +245,8 @@ const I18N = {
     copiedToast: '✓ ወደ ቅንጥብ ሰሌዳ ተቀድቷል',
     errName: 'የተቀባዩ ስም ቢያንስ 2 ፊደሎች መሆን አለበት',
     errPhone: 'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ',
+    errDeliveryAddress: 'የተቀባዩን የማድረሻ አድራሻ ያስገቡ',
+    errPickupLocation: 'የመውሰጃ ቦታዎን ያጋሩ ወይም አድራሻውን ያስገቡ',
     errItem: 'እቃውን ይግለጹ (ቢያንስ 2 ፊደሎች)',
     errWeight: 'ክብደቱ ከ 0.01 እስከ 5000 ኪ.ግ መሆን አለበት',
     errGeneric: 'ትዕዛዝ መፍጠር አልተቻለም',
@@ -239,7 +261,9 @@ const I18N = {
     fullName: 'Maqaa guutuu',
     namePlaceholder: 'Maqaa guutuu galchi',
     phoneNumber: 'Lakkoofsa bilbilaa',
-    phonePlaceholder: 'Filannoo',
+    phonePlaceholder: 'Lakkoofsa bilbilaa galchi',
+    deliveryAddress: 'Teessoo geessuu',
+    deliveryAddressPlaceholder: 'Teessoo fudhatamaa galchi',
     package: 'Paakeejii',
     whatsInside: 'Sanduuqa keessa maal jira?',
     description: 'Ibsa',
@@ -272,7 +296,7 @@ const I18N = {
     stepPayment: 'Kaffaltii',
     phoneHint: 'Yoo barbaachise koodii biyya dabaladhu',
     orderCreated: 'Ajajni uumame!',
-    parcelOnWay: 'Paakeejiin kee karaa irra jira 🎉',
+    parcelOnWay: 'Trust Express siif bilbila ykn konkolaachisaa geejjibaa ramada.',
     tracking: 'Hordoffii',
     fee: 'Kaffaltii',
     copyTracking: 'Lakkoofsa hordoffii garagalchi',
@@ -281,6 +305,13 @@ const I18N = {
     close: 'Cufi',
     notInTelegram: 'Foormiin kun Telegram keessatti qofa hojjeta. Botii baniitii \"Ajaja Haaraa\" tuqi.',
     chooseLanguage: 'Afaan filadhu',
+    confirmOrderTitle: 'Ajaja kee mirkaneessi',
+    confirmOrderText: 'Trust Express siif bilbila ykn konkolaachisaa geejjibaa ofumaan ramada.',
+    confirmOrderScan: 'Sobaa ittisuuf konkolaachisaan ramadame qofa ajaja kana iskanii gochuu qaba. Sirni konkolaachisaa mirkaneessee eenyu akka iskanii godhe fi yoom akka ta\'e sitti himuu qaba.',
+    confirmOrderUpdates: 'Lakkoofsi bilbilaa fudhataa ergaa SMS ykn Telegram akka argatuuf barbaachisa.',
+    supportContact: 'Gaaffii qabdaa? Trust Express qunnami',
+    cancel: 'Dhiisi',
+    confirmCreate: 'Mirkaneessiitii ajaja uumi',
     switchToLight: 'Gara haalata ifaatti jijjiiri',
     switchToDark: 'Gara haalata dukkanaatti jijjiiri',
     getting: '⏳ Argachaa jira…',
@@ -293,6 +324,8 @@ const I18N = {
     copiedToast: '✓ Gara clipboardiin ergame',
     errName: 'Maqaan fudhatamaa yoo xiqqaate qubee 2 ta\'uu qaba',
     errPhone: 'Lakkoofsa bilbilaa Itoophiyaa sirrii galchi',
+    errDeliveryAddress: 'Teessoo geessuu fudhataa galchi',
+    errPickupLocation: 'Bakka fudhannaa qoodi ykn teessoo isaa galchi',
     errItem: 'Meeshaa ibsi (yoo xiqqaate qubee 2)',
     errWeight: 'Ulfaatinni 0.01 fi 5000 kg gidduu ta\'uu qaba',
     errGeneric: 'Ajaja uumuun hin milkoofne',
@@ -307,7 +340,9 @@ const I18N = {
     fullName: 'ምሉእ ስም',
     namePlaceholder: 'ምሉእ ስም ኣእቱ',
     phoneNumber: 'ቁጽሪ ተሌፎን',
-    phonePlaceholder: 'ኣማራጺ',
+    phonePlaceholder: 'ቁጽሪ ተሌፎን ኣእቱ',
+    deliveryAddress: 'ኣድራሻ መብጽሒ',
+    deliveryAddressPlaceholder: 'ኣድራሻ መብጽሒ ተቐባሊ ኣእቱ',
     package: 'ፓኬጅ',
     whatsInside: 'ኣብቲ ሳጹን እንታይ ኣሎ?',
     description: 'መግለጺ',
@@ -340,7 +375,7 @@ const I18N = {
     stepPayment: 'ክፍሊት',
     phoneHint: 'እንተ ኣድልዩ ኮድ ሃገር ኣእቱ',
     orderCreated: 'ትእዛዝ ተፈጢሩ!',
-    parcelOnWay: 'ፓርሴልካ ኣብ መንገዲ ኣሎ 🎉',
+    parcelOnWay: 'ትረስት ኤክስፕረስ ክድውለልካ ወይ ኣሽከርካሪ ክምድብ እዩ።',
     tracking: 'ክትትል',
     fee: 'ክፍሊት',
     copyTracking: 'ቁጽሪ ክትትል ቅዳሕ',
@@ -349,6 +384,13 @@ const I18N = {
     close: 'ዕጸው',
     notInTelegram: 'እዚ ቅጥዒ ኣብ Telegram ጥራይ ይሰርሕ። ቦት ከፊትካ \"ሓድሽ ትእዛዝ\" ጠውቕ።',
     chooseLanguage: 'ቋንቋ ምረጽ',
+    confirmOrderTitle: 'ትእዛዝካ ኣረጋግጽ',
+    confirmOrderText: 'ትረስት ኤክስፕረስ ክድውለልካ ወይ ኣሽከርካሪ ብኣውቶማቲክ ክምድብ እዩ።',
+    confirmOrderScan: 'ምትላል ንምክልኻል እቲ ዝተመደበ ኣሽከርካሪ ጥራይ ነዚ ትእዛዝ ክስካን ኣለዎ። ስርዓቱ ነቲ ኣሽከርካሪ ከረጋግጽን መን ከም ዝሰካነን መዓስ ከም ዝተሰካነን ክሕብርን ኣለዎ።',
+    confirmOrderUpdates: 'ቁጽሪ ተሌፎን ተቐባሊ ንኤስኤምኤስ ወይ ቴሌግራም ሓበሬታ የድሊ።',
+    supportContact: 'ሕቶ ኣለካ? ትረስት ኤክስፕረስ ርኸብ',
+    cancel: 'ሰርዝ',
+    confirmCreate: 'ኣረጋግጽ እሞ ትእዛዝ ፍጠር',
     switchToLight: 'ናብ ብርሃን ስርዓት ቀይር',
     switchToDark: 'ናብ ጸልማት ስርዓት ቀይር',
     getting: '⏳ ይርከብ ኣሎ…',
@@ -361,6 +403,8 @@ const I18N = {
     copiedToast: '✓ ናብ ቅንጥብ ሰሌዳ ተቐዲሑ',
     errName: 'ስም ተቐባሊ ብውሕዱ 2 ፊደላት ክኸውን ኣለዎ',
     errPhone: 'ቅኑዕ ቁጽሪ ስልኪ ኢትዮጵያ ኣእቱ',
+    errDeliveryAddress: 'ኣድራሻ መብጽሒ ተቐባሊ ኣእቱ',
+    errPickupLocation: 'ቦታ መውሰዲ ኣካፍል ወይ ኣድራሻኡ ኣእቱ',
     errItem: 'እታ ኣቕሓ ግለጽ (ብውሕዱ 2 ፊደላት)',
     errWeight: 'ክብደት ካብ 0.01 ክሳብ 5000 kg ክኸውን ኣለዎ',
     errGeneric: 'ትዕዛዝ ምፍጣር ኣይተኻእለን',
@@ -375,7 +419,9 @@ const I18N = {
     fullName: 'Magaca oo buuxa',
     namePlaceholder: 'Geli magaca oo buuxa',
     phoneNumber: 'Lambarka telefoonka',
-    phonePlaceholder: 'Ikhtiyaari',
+    phonePlaceholder: 'Geli lambarka telefoonka',
+    deliveryAddress: 'Cinwaanka gaarsiinta',
+    deliveryAddressPlaceholder: 'Geli cinwaanka qaataha',
     package: 'Xirmo',
     whatsInside: 'Maxaa sanduuqa ku jira?',
     description: 'Sharaxaad',
@@ -408,7 +454,7 @@ const I18N = {
     stepPayment: 'Lacag-bixin',
     phoneHint: 'Ku dar summadda waddanka haddii loo baahdo',
     orderCreated: 'Dalabka waa la abuuray!',
-    parcelOnWay: 'Xirmadaada waddada ayay ku jirtaa 🎉',
+    parcelOnWay: 'Trust Express way ku soo wici doontaa ama darawal ayay kuu qoondayn doontaa.',
     tracking: 'Raadraac',
     fee: 'Lacag',
     copyTracking: 'Koopi lambarka raadraaca',
@@ -417,6 +463,13 @@ const I18N = {
     close: 'Xidh',
     notInTelegram: 'Foomkani wuxuu ku shaqeeyaa Telegram oo keliya. Fur bot-ka oo taabo "Dalab Cusub".',
     chooseLanguage: 'Dooro luqad',
+    confirmOrderTitle: 'Xaqiiji dalabkaaga',
+    confirmOrderText: 'Trust Express way ku soo wici doontaa ama si otomaatig ah ayay darawal kuugu qoondeyn doontaa.',
+    confirmOrderScan: 'Si khiyaano looga hortago, darawalka loo qoondeeyey oo keliya ayaa iskaan garaynaya dalabkan. Nidaamku waa inuu xaqiijiyaa darawalka oo kuu sheegaa qofka iskaan gareeyey iyo waqtiga.',
+    confirmOrderUpdates: 'Lambarka qaataha ayaa loo baahan yahay si loogu diro SMS ama Telegram, haddii adeeggu jiro.',
+    supportContact: 'Su\'aal ma qabtaa? La xiriir Trust Express',
+    cancel: 'Jooji',
+    confirmCreate: 'Xaqiiji oo samee dalabka',
     switchToLight: 'U beddel muuqaalka iftiinka',
     switchToDark: 'U beddel muuqaalka mugdiga',
     getting: '⏳ Waa la helayaa…',
@@ -429,6 +482,8 @@ const I18N = {
     copiedToast: '✓ Loo koobiyeeyay sabuuradda',
     errName: 'Magaca qaataha waa inuu ahaadaa ugu yaraan 2 xaraf',
     errPhone: 'Geli lambar telefoon Itoobiya oo sax ah',
+    errDeliveryAddress: 'Geli cinwaanka qaataha',
+    errPickupLocation: 'Wadaag goobta qaadista ama geli cinwaankeeda',
     errItem: 'Sharax shayga (ugu yaraan 2 xaraf)',
     errWeight: 'Miisaanku waa inuu u dhexeeyaa 0.01 iyo 5000 kg',
     errGeneric: 'Abuurista dalabka waa guuldareysatay',
@@ -580,6 +635,10 @@ const langTrigger = document.getElementById('langTrigger');
 const langTriggerLabel = document.getElementById('langTriggerLabel');
 const langModal = document.getElementById('langModal');
 const langBackdrop = document.getElementById('langBackdrop');
+const orderConfirm = document.getElementById('orderConfirm');
+const orderConfirmSubmit = document.getElementById('orderConfirmSubmit');
+const orderConfirmCancel = document.getElementById('orderConfirmCancel');
+const orderConfirmBackdrop = document.getElementById('orderConfirmBackdrop');
 
 // ═════════════════════════════════════════════════════════════════════════════════════
 // STATE
@@ -588,6 +647,7 @@ let senderLat = null;
 let senderLng = null;
 let uploadedPhotoUrl = null;
 let submitting = false;
+let orderConfirmed = false;
 let selectedFileName = null;
 let locState = { mode: 'idle', lat: null, lng: null, err: null };
 let errorState = { key: null, vars: null };
@@ -613,9 +673,11 @@ function fieldHasValue(id) {
 }
 
 function updateCardCompletion() {
-  formState.receiver = fieldHasValue('receiverName');
+  formState.receiver = fieldHasValue('receiverName') &&
+    fieldHasValue('receiverPhone') &&
+    fieldHasValue('receiverAddress');
   formState.package = fieldHasValue('itemDescription') && fieldHasValue('weightKg');
-  formState.location = (senderLat != null) || fieldHasValue('senderAddress');
+  formState.location = (senderLat != null && senderLng != null) || fieldHasValue('senderAddress');
   formState.photo = !!uploadedPhotoUrl;
   formState.payment = true;
 }
@@ -658,7 +720,7 @@ function validateField(id) {
   const val = el.value?.trim() || '';
   let ok = false;
   if (id === 'receiverName') ok = val.length >= 2;
-  else if (id === 'receiverPhone') { const v = val.replace(/\s/g, ''); ok = v.length === 0 || /^(\+?251|0)?9\d{8}$/.test(v); }
+  else if (id === 'receiverPhone') { const v = val.replace(/\s/g, ''); ok = /^(\+?251|0)?9\d{8}$/.test(v); }
   else if (id === 'itemDescription') ok = val.length >= 2;
   else if (id === 'weightKg') {
     const w = parseFloat(val.replace(',', '.'));
@@ -779,6 +841,41 @@ document.querySelectorAll('.lang-option').forEach((btn) => {
     setLang(lang);
     langModal.hidden = true;
   });
+});
+
+function showOrderConfirmation() {
+  orderConfirm.hidden = false;
+  tg?.MainButton?.hide();
+  orderConfirmSubmit.focus();
+}
+
+function hideOrderConfirmation() {
+  orderConfirm.hidden = true;
+  tg?.MainButton?.show();
+  document.getElementById('formSubmitFallback')?.focus();
+}
+
+orderConfirmCancel.addEventListener('click', () => {
+  orderConfirmed = false;
+  hideOrderConfirmation();
+});
+
+orderConfirmBackdrop.addEventListener('click', () => {
+  orderConfirmed = false;
+  hideOrderConfirmation();
+});
+
+orderConfirmSubmit.addEventListener('click', () => {
+  orderConfirmed = true;
+  hideOrderConfirmation();
+  handleSubmit(new Event('submit', { cancelable: true }));
+});
+
+document.addEventListener('keydown', (event) => {
+  if (orderConfirm.hidden || event.key !== 'Escape') return;
+  event.preventDefault();
+  orderConfirmed = false;
+  hideOrderConfirmation();
 });
 
 themeToggle.addEventListener('click', () => {
@@ -1060,14 +1157,21 @@ async function handleSubmit(e) {
   const weightKg = parseFloat(String(data.weightKg ?? '').replace(',', '.'));
   const receiverName = String(data.receiverName ?? '').trim();
   const receiverPhone = String(data.receiverPhone ?? '').replace(/\s/g, '');
+  const receiverAddress = String(data.receiverAddress ?? '').trim();
   const itemDescription = String(data.itemDescription ?? '').trim();
   const senderAddress = String(data.senderAddress ?? '').trim() || undefined;
 
   if (!receiverName || receiverName.length < 2) {
     return showErrorKey('errName');
   }
-  if (receiverPhone && !/^(\+?251|0)?9\d{8}$/.test(receiverPhone)) {
+  if (!/^(\+?251|0)?9\d{8}$/.test(receiverPhone)) {
     return showErrorKey('errPhone');
+  }
+  if (receiverAddress.length < 3) {
+    return showErrorKey('errDeliveryAddress');
+  }
+  if (!senderAddress && (senderLat == null || senderLng == null)) {
+    return showErrorKey('errPickupLocation');
   }
   if (!itemDescription || itemDescription.length < 2) {
     return showErrorKey('errItem');
@@ -1079,6 +1183,7 @@ async function handleSubmit(e) {
   const payload = {
     receiverName,
     receiverPhone,
+    receiverAddress,
     itemDescription,
     weightKg,
     paymentParty: data.paymentParty === 'RECEIVER' ? 'RECEIVER' : 'SENDER',
@@ -1086,6 +1191,12 @@ async function handleSubmit(e) {
     ...(senderLat != null && senderLng != null ? { senderLat, senderLng } : {}),
     ...(uploadedPhotoUrl ? { photoUrl: uploadedPhotoUrl } : {}),
   };
+
+  if (!orderConfirmed) {
+    showOrderConfirmation();
+    return;
+  }
+  orderConfirmed = false;
 
   submitting = true;
   haptic('medium');
@@ -1215,6 +1326,8 @@ function showSuccess(order) {
 const FIELD_FOR_ERROR = {
   errName: 'receiverName',
   errPhone: 'receiverPhone',
+  errDeliveryAddress: 'receiverAddress',
+  errPickupLocation: 'senderAddress',
   errItem: 'itemDescription',
   errWeight: 'weightKg',
 };
