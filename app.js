@@ -57,8 +57,7 @@ function applyTheme() {
     TELEGRAM_THEME_PROPERTIES.forEach((property) => root.style.removeProperty(property));
   }
 
-  // Reserve space for the native Telegram MainButton so the form is never covered
-  root.style.setProperty('--mb-height', tg ? '72px' : '0px');
+  root.style.setProperty('--mb-height', '0px');
 
   const styles = getComputedStyle(root);
   const buttonColor = styles.getPropertyValue('--tg-button').trim();
@@ -137,9 +136,15 @@ const I18N = {
     stepLocation: 'Location',
     stepPhoto: 'Photo',
     stepPayment: 'Payment',
-    phoneHint: 'If the receiver has not started the bot, call them and ask them to open it and tap Start for Telegram updates.',
+    stepOptions: 'Options',
+    stepCounter: 'Step {current} of {total}',
+    next: 'Next',
+    back: 'Back',
+    phoneHint: 'If the receiver has not started the bot, call or invite them by SMS to open it and tap Start.',
     joinBot: 'Open @truest_et_bot',
     callReceiver: 'Call receiver',
+    inviteBySms: 'Invite by SMS',
+    smsInviteMessage: 'Trust Express: You are the receiver for a delivery. Join our Telegram bot @truest_et_bot to receive your delivery location and order updates: https://t.me/truest_et_bot. Tap Start to register.',
     addItem: 'Add another item',
     itemName: 'Item name',
     itemNamePlaceholder: 'e.g. Shoes',
@@ -198,6 +203,8 @@ const I18N = {
     receiverAddressHint: 'የተቀባዩን ትክክለኛ መድረሻ ያስገቡ፤ ይህ ከመውሰጃ ቦታዎ የተለየ ነው። የርቀትና የማድረሻ ዋጋ ለማስላት ይረዳል።',
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ተቀባዩን ደውል',
+    inviteBySms: 'በSMS ጋብዝ',
+    smsInviteMessage: 'ትረስት ኤክስፕረስ፦ የመላኪያ ትዕዛዝ ተቀባይ ነዎት። የትዕዛዝ ዝማኔና የማድረሻ ቦታ ለማግኘት @truest_et_bot ይቀላቀሉ፦ https://t.me/truest_et_bot። Start በመጫን ይመዝገቡ።',
     addItem: 'ሌላ እቃ ጨምር',
     itemName: 'የእቃ ስም',
     itemNamePlaceholder: 'ለምሳሌ ጫማ',
@@ -234,7 +241,11 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'ተቀባዩ ቦቱን ካልጀመረ ደውለው ከፍቶ Start እንዲጫን ይጠይቁ።',
+    stepOptions: 'ተጨማሪ',
+    stepCounter: 'ደረጃ {current} ከ {total}',
+    next: 'ቀጣይ',
+    back: 'ተመለስ',
+    phoneHint: 'ተቀባዩ ቦቱን ካልጀመረ በስልክ ወይም በSMS ጋብዘው Start እንዲጫን ይጠይቁ።',
     orderCreated: 'ትዕዛዝ ተፈጥሯል!',
     parcelOnWay: 'ትረስት ኤክስፕረስ ይደውልልዎታል ወይም የማድረሻ ሹፌር ይመድባል።',
     tracking: 'ክትትል',
@@ -287,6 +298,8 @@ const I18N = {
     receiverAddressHint: 'Teessoo dhumaa fudhatamaa sirrii galchi; kun bakka fudhatama kee irraa adda. Fageenyaa fi gatii geessuu shallaguuf gargaara.',
     joinBot: 'Bani @truest_et_bot',
     callReceiver: 'Fudhatamaa bilbili',
+    inviteBySms: 'SMSn affeeri',
+    smsInviteMessage: 'Trust Express: Ati fudhatamaa geejjibaa ti. Odeeffannoo ajajaa fi bakka geessuu argachuuf @truest_et_bot https://t.me/truest_et_bot irratti makami. Galmaa\u2019uuf Start tuqi.',
     addItem: 'Meeshaa biraa dabali',
     itemName: 'Maqaa meeshaa',
     itemNamePlaceholder: 'Fakkeenyaaf, kophee',
@@ -323,7 +336,11 @@ const I18N = {
     stepLocation: 'Bakka',
     stepPhoto: 'Suuraa',
     stepPayment: 'Kaffaltii',
-    phoneHint: 'Fudhatamaan boticha yoo hin jalqabin, bilbilii akka banee Start tuqu gaafadhu.',
+    stepOptions: 'Filannoo',
+    stepCounter: 'Tarkaanfii {current} keessaa {total}',
+    next: 'Itti aanee',
+    back: 'Duubatti',
+    phoneHint: 'Fudhatamaan boticha yoo hin jalqabin, bilbilii ykn SMS ergi akka banee Start tuqu gaafadhu.',
     orderCreated: 'Ajajni uumame!',
     parcelOnWay: 'Trust Express siif bilbila ykn konkolaachisaa geejjibaa ramada.',
     tracking: 'Hordoffii',
@@ -376,6 +393,8 @@ const I18N = {
     receiverAddressHint: 'ትኽክለኛ ናይ ተቐባሊ መድረሻ ኣእቱ፤ እዚ ካብ ቦታ ምውሳድ ፍሉይ እዩ። ርሕቀትን ዋጋን ንምሕሳብ ይሕግዝ።',
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ንተቐባሊ ደውል',
+    inviteBySms: 'ብSMS ዓድም',
+    smsInviteMessage: 'Trust Express፦ ናይ ምብጻሕ ተቐባሊ ኢኻ። ናይ ትእዛዝ ሓበሬታን ናይ መብጽሒ ቦታን ንምርካብ @truest_et_bot ተጸንበር፦ https://t.me/truest_et_bot። Start ጠዊቕካ ተመዝገብ።',
     addItem: 'ካልእ ኣቕሓ ወስኽ',
     itemName: 'ስም ኣቕሓ',
     itemNamePlaceholder: 'ንኣብነት ጫማ',
@@ -412,7 +431,11 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'ተቐባሊ ነቲ ቦት እንተዘይጀሚሩ ደዊልካ ከፊቱ Start ክጥውቕ ሕተቶ።',
+    stepOptions: 'ኣማራጺ',
+    stepCounter: 'ደረጃ {current} ካብ {total}',
+    next: 'ቀጻሊ',
+    back: 'ተመለስ',
+    phoneHint: 'ተቐባሊ ነቲ ቦት እንተዘይጀሚሩ ደዊልካ ወይ SMS ልኢኽካ Start ክጥውቕ ሕተቶ።',
     orderCreated: 'ትእዛዝ ተፈጢሩ!',
     parcelOnWay: 'ትረስት ኤክስፕረስ ክድውለልካ ወይ ኣሽከርካሪ ክምድብ እዩ።',
     tracking: 'ክትትል',
@@ -464,6 +487,8 @@ const I18N = {
     receiverAddressHint: 'Geli goobta saxda ah ee qaataha, kana duwan goobta laga qaadayo. Waxay ka caawinaysaa xisaabinta masaafada iyo qiimaha.',
     joinBot: 'Fur @truest_et_bot',
     callReceiver: 'Wac qaataha',
+    inviteBySms: 'SMS ku casuum',
+    smsInviteMessage: 'Trust Express: Waxaad tahay qaataha keenista. Ku biir bot-ka Telegram-ka @truest_et_bot si aad u hesho goobta keenista iyo xogta dalabka: https://t.me/truest_et_bot. Taabo Start si aad isu diiwaangeliso.',
     addItem: 'Ku dar shay kale',
     itemName: 'Magaca shayga',
     itemNamePlaceholder: 'Tusaale, kabo',
@@ -500,7 +525,11 @@ const I18N = {
     stepLocation: 'Goobta',
     stepPhoto: 'Sawirka',
     stepPayment: 'Lacag-bixin',
-    phoneHint: 'Haddii qaatahu uusan bot-ka bilaabin, wac oo weydii inuu furo oo taabto Start.',
+    stepOptions: 'Ikhtiyaarro',
+    stepCounter: 'Tallaabada {current} ee {total}',
+    next: 'Xiga',
+    back: 'Dib u noqo',
+    phoneHint: 'Haddii qaatahu uusan bot-ka bilaabin, wac ama SMS ugu dir si uu u furo oo u taabto Start.',
     orderCreated: 'Dalabka waa la abuuray!',
     parcelOnWay: 'Trust Express way ku soo wici doontaa ama darawal ayay kuu qoondayn doontaa.',
     tracking: 'Raadraac',
@@ -703,15 +732,15 @@ let successData = null;
 let mbState = 'submit';
 let toastState = { key: null, vars: null };
 /* ── Form progress tracking ── */
-const CARD_ORDER = ['receiver', 'package', 'location', 'photo', 'payment'];
+const WIZARD_STEPS = ['receiver', 'package', 'location', 'options'];
+let currentWizardStep = 1;
 let nextPackageItemId = 1;
 
 let formState = {
   receiver:   false,
   package:    false,
   location:   false,
-  photo:    false,
-  payment:    true,
+  options:    false,
 };
 
 function fieldHasValue(id) {
@@ -728,8 +757,7 @@ function updateCardCompletion() {
   const items = getPackageItems();
   formState.package = items.length > 0 && items.every((item) => item.name.length >= 2);
   formState.location = (senderLat != null && senderLng != null) || fieldHasValue('senderAddress');
-  formState.photo = !!uploadedPhotoUrl;
-  formState.payment = true;
+  formState.options = currentWizardStep > WIZARD_STEPS.length;
 }
 
 function addPackageItem() {
@@ -807,11 +835,14 @@ function getPackageItems() {
 
 function updateReceiverCallLink() {
   const link = document.getElementById('callReceiverLink');
+  const inviteLink = document.getElementById('inviteReceiverLink');
   const phone = document.getElementById('receiverPhone')?.value.replace(/\s/g, '') || '';
-  if (!link) return;
+  if (!link || !inviteLink) return;
   if (!/^(\+?251|0)?9\d{8}$/.test(phone)) {
     link.hidden = true;
     link.removeAttribute('href');
+    inviteLink.hidden = true;
+    inviteLink.removeAttribute('href');
     return;
   }
   const digits = phone.replace(/\D/g, '');
@@ -820,34 +851,127 @@ function updateReceiverCallLink() {
     : `+251${digits.startsWith('0') ? digits.slice(1) : digits}`;
   link.href = `tel:${international}`;
   link.hidden = false;
+  inviteLink.href = `sms:${international}?body=${encodeURIComponent(t('smsInviteMessage'))}`;
+  inviteLink.hidden = false;
 }
 
 function updateProgress() {
   updateCardCompletion();
-  const total = CARD_ORDER.length;
-  let done = 0;
-  CARD_ORDER.forEach((card) => { if (formState[card]) done++; });
-  const pct = Math.round((done / total) * 100);
+  const total = WIZARD_STEPS.length;
+  const pct = Math.round(((currentWizardStep - 1) / (total - 1)) * 100);
   const fill = document.getElementById('progressFill');
   const pctEl = document.getElementById('progressPct');
   if (fill) fill.style.width = pct + '%';
-  if (pctEl) pctEl.textContent = pct + '%';
-  CARD_ORDER.forEach((card, i) => {
+  if (pctEl) pctEl.textContent = t('stepCounter', { current: currentWizardStep, total });
+  WIZARD_STEPS.forEach((step, i) => {
     const stepEl = document.querySelector('.step-' + (i + 1));
-    const cardEl = document.querySelector('.card[data-card="' + card + '"]');
-    if (formState[card]) {
+    const cardEl = document.querySelector(`.wizard-panel[data-wizard-panel="${i + 1}"] .card`);
+    const isComplete = i < currentWizardStep - 1 && formState[step];
+    if (isComplete) {
       stepEl?.classList.add('done');
-      stepEl?.classList.remove('active');
       cardEl?.classList.add('done');
     } else {
       stepEl?.classList.remove('done');
       cardEl?.classList.remove('done');
     }
+    stepEl?.classList.toggle('active', i === currentWizardStep - 1);
   });
-  const firstIncomplete = CARD_ORDER.find(c => !formState[c]);
-  document.querySelectorAll('.step').forEach((el) => {
-    el.classList.toggle('active', el.dataset.step === firstIncomplete);
+  updateWizardNavigation();
+}
+
+function updateWizardNavigation() {
+  const isFirstStep = currentWizardStep === 1;
+  const isLastStep = currentWizardStep === WIZARD_STEPS.length;
+  const backButton = document.getElementById('wizardBack');
+  const nextButton = document.getElementById('wizardNext');
+  const submitButton = document.getElementById('formSubmitFallback');
+
+  if (backButton) backButton.hidden = isFirstStep;
+  if (nextButton) nextButton.hidden = isLastStep;
+  if (submitButton) submitButton.hidden = !isLastStep;
+
+  tg?.MainButton?.hide();
+  mbState = isLastStep ? 'submit' : 'next';
+  updateMainButton();
+}
+
+function setWizardStep(step) {
+  currentWizardStep = Math.min(Math.max(step, 1), WIZARD_STEPS.length);
+  document.querySelectorAll('.wizard-panel').forEach((panel) => {
+    panel.hidden = Number(panel.dataset.wizardPanel) !== currentWizardStep;
   });
+  errorState = { key: null, vars: null };
+  updateErrorUI();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const heading = document.querySelector(
+    `.wizard-panel[data-wizard-panel="${currentWizardStep}"] .card-title`,
+  );
+  heading?.setAttribute('tabindex', '-1');
+  heading?.focus({ preventScroll: true });
+}
+
+function validateWizardStep() {
+  if (currentWizardStep === 1) {
+    const name = document.getElementById('receiverName').value.trim();
+    const phone = document.getElementById('receiverPhone').value.replace(/\s/g, '');
+    const address = document.getElementById('receiverAddress').value.trim();
+    if (name.length < 2) {
+      showErrorKey('errName');
+      return false;
+    }
+    if (!/^(\+?251|0)?9\d{8}$/.test(phone)) {
+      showErrorKey('errPhone');
+      return false;
+    }
+    if (address.length < 3) {
+      showErrorKey('errDeliveryAddress');
+      return false;
+    }
+  }
+
+  if (currentWizardStep === 2) {
+    const items = getPackageItems();
+    if (!items.length || items.some((item) => item.name.length < 2)) {
+      showErrorKey('errItem');
+      return false;
+    }
+    const itemDescription = items.map((item) => item.name).join(', ');
+    if (itemDescription.length > 255) {
+      showErrorKey('errItemsLong');
+      return false;
+    }
+    const weighedItems = items.filter((item) => item.weightKg != null);
+    const totalWeight = weighedItems.reduce((total, item) => total + item.weightKg, 0);
+    if (items.some((item) => item.weightInvalid || (item.weightKg != null &&
+        (!Number.isFinite(item.weightKg) || item.weightKg < 0.01 || item.weightKg > 5000))) ||
+        (weighedItems.length > 0 && totalWeight > 5000)) {
+      showErrorKey('errWeight');
+      return false;
+    }
+  }
+
+  if (currentWizardStep === 3 &&
+      !fieldHasValue('senderAddress') && (senderLat == null || senderLng == null)) {
+    showErrorKey('errPickupLocation');
+    return false;
+  }
+
+  return true;
+}
+
+function handleWizardNext() {
+  if (!validateWizardStep()) return;
+  haptic('selection');
+  setWizardStep(currentWizardStep + 1);
+}
+
+function handleWizardAction() {
+  if (currentWizardStep < WIZARD_STEPS.length) {
+    handleWizardNext();
+    return;
+  }
+  handleSubmit(new Event('submit', { cancelable: true }));
 }
 
 function validateField(id) {
@@ -1020,7 +1144,6 @@ function showOrderConfirmation() {
 
 function hideOrderConfirmation() {
   orderConfirm.hidden = true;
-  tg?.MainButton?.show();
   document.getElementById('formSubmitFallback')?.focus();
 }
 
@@ -1079,7 +1202,13 @@ function initForm() {
   const photoPreview = document.getElementById('photoPreview');
   const copyBtn = document.getElementById('copyBtn');
   const mb = tg?.MainButton;
+  mb?.hide();
   const packageItems = document.getElementById('packageItems');
+  document.getElementById('wizardBack')?.addEventListener('click', () => {
+    haptic('selection');
+    setWizardStep(currentWizardStep - 1);
+  });
+  document.getElementById('wizardNext')?.addEventListener('click', handleWizardNext);
   addPackageItem();
 
   document.getElementById('addPackageItem')?.addEventListener('click', addPackageItem);
@@ -1103,6 +1232,8 @@ function initForm() {
       else mb.disable();
     }
     if (fallbackBtn) fallbackBtn.disabled = !canSubmit;
+    document.getElementById('wizardNext').disabled = !canSubmit;
+    document.getElementById('wizardBack').disabled = !canSubmit;
   };
 
   /* ── Location ── */
@@ -1211,20 +1342,14 @@ function initForm() {
   if (mb) {
     mbState = 'submit';
     mb.setText(t('createOrder'));
-    mb.show();
     mb.offClick();
-    // Use handleSubmit directly instead of form.requestSubmit() for broader
-    // compatibility with older Telegram WebViews that may not support requestSubmit().
-    mb.onClick(() => {
-      handleSubmit(new Event('submit', { cancelable: true }));
-    });
   }
 
   // Fallback HTML submit button (works even if Telegram MainButton has issues)
   if (fallbackBtn) {
     fallbackBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      handleSubmit(new Event('submit', { cancelable: true }));
+      handleWizardAction();
     });
   }
 
@@ -1238,14 +1363,14 @@ function initForm() {
   form.addEventListener('change', syncSubmitButton);
 
   // Auto-focus first field
-  const firstField = document.getElementById('receiverName');
-  if (firstField) firstField.focus();
-
   // Initial progress
   updateProgress();
   syncSubmitButton();
 
-  form.addEventListener('submit', handleSubmit);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    handleWizardAction();
+  });
 }
 
 // ═════════════════════════════════════════════════════════════════════════════════════
@@ -1327,6 +1452,7 @@ function updateMainButton() {
   const mb = tg?.MainButton;
   if (!mb) return;
   if (mbState === 'submit') mb.setText(t('createOrder'));
+  else if (mbState === 'next') mb.setText(t('next'));
   else if (mbState === 'loading') mb.setText(t('creating'));
   else if (mbState === 'close') mb.setText(t('close'));
 }
@@ -1516,6 +1642,7 @@ function showSuccess(order) {
       stopConfetti();
       tg?.close();
     });
+    mb.show();
   }
 }
 
