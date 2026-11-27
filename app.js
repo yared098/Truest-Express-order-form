@@ -25,6 +25,9 @@ function applyTheme() {
   set('--tg-button', p.button_color);
   set('--tg-button-text', p.button_text_color);
 
+  // Reserve space for the native Telegram MainButton so the form is never covered
+  root.style.setProperty('--mb-height', tg ? '72px' : '0px');
+
   // Derived card bg with slight opacity from bg color when possible
   root.style.setProperty('--bg', p.bg_color || '#f0fdf4');
   root.style.setProperty('--text', p.text_color || '#0f172a');
@@ -564,7 +567,7 @@ function fieldHasValue(id) {
 }
 
 function updateCardCompletion() {
-  formState.receiver = fieldHasValue('receiverName') && fieldHasValue('receiverPhone');
+  formState.receiver = fieldHasValue('receiverName');
   formState.package = fieldHasValue('itemDescription') && fieldHasValue('weightKg');
   formState.location = (senderLat != null) || fieldHasValue('senderAddress');
   formState.photo = !!uploadedPhotoUrl;
@@ -609,7 +612,7 @@ function validateField(id) {
   const val = el.value?.trim() || '';
   let ok = false;
   if (id === 'receiverName') ok = val.length >= 2;
-  else if (id === 'receiverPhone') ok = /^(\+?251|0)?9\d{8}$/.test(val.replace(/\s/g, ''));
+  else if (id === 'receiverPhone') { const v = val.replace(/\s/g, ''); ok = v.length === 0 || /^(\+?251|0)?9\d{8}$/.test(v); }
   else if (id === 'itemDescription') ok = val.length >= 2;
   else if (id === 'weightKg') {
     const w = parseFloat(val.replace(',', '.'));
@@ -970,7 +973,7 @@ async function handleSubmit(e) {
   if (!receiverName || receiverName.length < 2) {
     return showErrorKey('errName');
   }
-  if (!/^(\+?251|0)?9\d{8}$/.test(receiverPhone)) {
+  if (receiverPhone && !/^(\+?251|0)?9\d{8}$/.test(receiverPhone)) {
     return showErrorKey('errPhone');
   }
   if (!itemDescription || itemDescription.length < 2) {
