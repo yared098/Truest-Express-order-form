@@ -72,13 +72,9 @@
           <div class="step-mark">3</div>
           <span data-i18n="stepLocation">Location</span>
         </div>
-        <div class="step step-4" data-step="photo">
+        <div class="step step-4" data-step="options">
           <div class="step-mark">4</div>
-          <span data-i18n="stepPhoto">Photo</span>
-        </div>
-        <div class="step step-5" data-step="payment">
-          <div class="step-mark">5</div>
-          <span data-i18n="stepPayment">Payment</span>
+          <span data-i18n="stepOptions">Options</span>
         </div>
       </div>
     </div>
@@ -86,6 +82,7 @@
     <div class="scroll-wrap">
       <form id="order-form" class="form" novalidate>
 
+        <section class="wizard-panel" data-wizard-panel="1">
         <!-- Receiver -->
         <div class="card" data-card="receiver" data-step="1">
           <div class="card-head">
@@ -123,7 +120,11 @@
                 data-i18n-placeholder="phonePlaceholder" />
               <span class="field-valid-mark">✓</span>
             </div>
-            <div class="phone-hint" data-i18n="phoneHint">Include country code if needed</div>
+            <div class="phone-hint" data-i18n="phoneHint">Ask the receiver to open the bot and tap Start to receive Telegram updates.</div>
+            <div class="receiver-contact-actions">
+              <a href="https://t.me/truest_et_bot" target="_blank" rel="noopener noreferrer" data-i18n="joinBot">Open @truest_et_bot</a>
+              <a id="callReceiverLink" href="tel:" hidden data-i18n="callReceiver">Call receiver</a>
+            </div>
           </div>
 
         <div class="field receiver-delivery-address" id="f-receiverAddress">
@@ -137,9 +138,12 @@
               minlength="3" maxlength="255" placeholder="Enter receiver delivery address"
               autocomplete="street-address" data-i18n-placeholder="deliveryAddressPlaceholder" />
           </div>
+          <div class="phone-hint receiver-address-hint" data-i18n="receiverAddressHint">Enter the receiver's destination address, not your pickup. Trust Express uses it to calculate delivery distance and price.</div>
         </div>
         </div>
+        </section>
 
+        <section class="wizard-panel" data-wizard-panel="2" hidden>
         <!-- Package -->
         <div class="card" data-card="package" data-step="2">
           <div class="card-head">
@@ -150,33 +154,15 @@
             </div>
           </div>
 
-          <div class="field" id="f-itemDescription">
-            <label for="itemDescription" data-i18n="description">Description</label>
-            <textarea id="itemDescription" name="itemDescription" required
-              minlength="2" maxlength="255" rows="3"
-              placeholder="Describe the parcel contents"
-              data-i18n-placeholder="descriptionPlaceholder"></textarea>
-            <span class="field-valid-mark">✓</span>
-          </div>
-
-          <div class="field" id="f-weightKg">
-            <label for="weightKg" data-i18n="weight">Weight</label>
-            <div class="input-wrap">
-              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
-                <path d="M6 9a6 6 0 0 0 12 0"/>
-                <path d="M3 9h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/>
-              </svg>
-              <input id="weightKg" name="weightKg" type="number" required
-                min="0.01" max="5000" step="0.01"
-                placeholder="Weight in kg" inputmode="decimal"
-                data-i18n-placeholder="weightPlaceholder" />
-              <span class="field-valid-mark">✓</span>
-              <span class="input-suffix">kg</span>
-            </div>
-          </div>
+          <div class="package-items" id="packageItems" aria-live="polite"></div>
+          <button type="button" class="add-package-item" id="addPackageItem">
+            <span aria-hidden="true">+</span>
+            <span data-i18n="addItem">Add another item</span>
+          </button>
         </div>
+        </section>
 
+        <section class="wizard-panel" data-wizard-panel="3" hidden>
         <!-- Location -->
         <div class="card" data-card="location" data-step="3">
           <div class="card-head">
@@ -206,7 +192,9 @@
             </div>
           </div>
         </div>
+        </section>
 
+        <section class="wizard-panel" data-wizard-panel="4" hidden>
         <!-- Photo -->
         <div class="card" data-card="photo" data-step="4">
           <div class="card-head">
@@ -265,6 +253,7 @@
             </label>
           </div>
         </div>
+        </section>
 
         <div class="error" id="error" hidden></div>
 
@@ -277,10 +266,13 @@
         </div>
 
         <div class="form-footer">
-          <!-- Fallback HTML submit button (works even if Telegram MainButton has issues) -->
-          <button type="submit" class="form-submit-fallback" id="formSubmitFallback" data-i18n="createOrder">
-            Create order
-          </button>
+          <div class="wizard-navigation">
+            <button type="button" class="wizard-back" id="wizardBack" data-i18n="back" hidden>Back</button>
+            <button type="button" class="wizard-next" id="wizardNext" data-i18n="next">Next</button>
+            <button type="submit" class="form-submit-fallback" id="formSubmitFallback" data-i18n="createOrder" hidden>
+              Create order
+            </button>
+          </div>
           <div class="security-note">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2"/>
@@ -299,7 +291,7 @@
         <h2 id="orderConfirmTitle" data-i18n="confirmOrderTitle">Confirm your order</h2>
         <p id="orderConfirmText" data-i18n="confirmOrderText">Trust Express will contact you or assign a delivery driver.</p>
         <p id="orderConfirmScan" data-i18n="confirmOrderScan">For fraud prevention, only the assigned driver should scan this order. You should be notified when a scan is recorded.</p>
-        <p id="orderConfirmUpdates" data-i18n="confirmOrderUpdates">The receiver phone is required for SMS or Telegram updates, where available.</p>
+        <p id="orderConfirmUpdates" data-i18n="confirmOrderUpdates">Ask the receiver to start @truest_et_bot to receive Telegram updates. This form does not send SMS.</p>
         <div class="order-confirm-contact">
           <strong data-i18n="supportContact">Questions? Contact Trust Express</strong>
           <a href="tel:+251956309313">+251 956 309 313</a>

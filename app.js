@@ -106,6 +106,7 @@ const I18N = {
     phonePlaceholder: 'Enter phone number',
     deliveryAddress: 'Delivery address',
     deliveryAddressPlaceholder: 'Enter receiver delivery address',
+    receiverAddressHint: "Enter the receiver's precise destination address, not your pickup. Trust Express can use it to calculate delivery distance and price.",
     package: 'Package',
     whatsInside: "What's inside the box?",
     description: 'Description',
@@ -136,7 +137,15 @@ const I18N = {
     stepLocation: 'Location',
     stepPhoto: 'Photo',
     stepPayment: 'Payment',
-    phoneHint: 'Include country code if needed',
+    phoneHint: 'If the receiver has not started the bot, call them and ask them to open it and tap Start for Telegram updates.',
+    joinBot: 'Open @truest_et_bot',
+    callReceiver: 'Call receiver',
+    addItem: 'Add another item',
+    itemName: 'Item name',
+    itemNamePlaceholder: 'e.g. Shoes',
+    itemWeight: 'Weight (optional)',
+    itemWeightPlaceholder: 'kg',
+    removeItem: 'Remove item',
     orderCreated: 'Order created!',
     parcelOnWay: 'Trust Express will call you or assign a delivery driver.',
     tracking: 'Tracking',
@@ -150,7 +159,7 @@ const I18N = {
     confirmOrderTitle: 'Confirm your order',
     confirmOrderText: 'Trust Express will call you or automatically assign a delivery driver.',
     confirmOrderScan: 'For fraud prevention, only the assigned driver should scan this order. The tracking system should verify the driver and tell you who scanned it and when.',
-    confirmOrderUpdates: 'The receiver phone is required for SMS or Telegram updates, where available.',
+    confirmOrderUpdates: 'For Telegram updates, the receiver must open @truest_et_bot and tap Start. If they have not, call them and ask them to register.',
     supportContact: 'Questions? Contact Trust Express',
     cancel: 'Cancel',
     confirmCreate: 'Confirm and create order',
@@ -168,8 +177,9 @@ const I18N = {
     errPhone: 'Enter a valid Ethiopian phone number',
     errDeliveryAddress: 'Enter the receiver delivery address',
     errPickupLocation: 'Share your pickup location or enter its address',
-    errItem: 'Describe the item (at least 2 characters)',
-    errWeight: 'Weight must be between 0.01 and 5000 kg',
+    errItem: 'Enter a name for each package item (at least 2 characters)',
+    errWeight: 'Each entered weight must be between 0.01 and 5000 kg; total weight cannot exceed 5000 kg',
+    errItemsLong: 'The combined item names are too long. Shorten the descriptions and try again.',
     errGeneric: 'Failed to create order',
   },
   am: {
@@ -185,6 +195,15 @@ const I18N = {
     phonePlaceholder: 'የስልክ ቁጥር ያስገቡ',
     deliveryAddress: 'የማድረሻ አድራሻ',
     deliveryAddressPlaceholder: 'የተቀባዩን የማድረሻ አድራሻ ያስገቡ',
+    receiverAddressHint: 'የተቀባዩን ትክክለኛ መድረሻ ያስገቡ፤ ይህ ከመውሰጃ ቦታዎ የተለየ ነው። የርቀትና የማድረሻ ዋጋ ለማስላት ይረዳል።',
+    joinBot: 'ክፈት @truest_et_bot',
+    callReceiver: 'ተቀባዩን ደውል',
+    addItem: 'ሌላ እቃ ጨምር',
+    itemName: 'የእቃ ስም',
+    itemNamePlaceholder: 'ለምሳሌ ጫማ',
+    itemWeight: 'ክብደት (አማራጭ)',
+    itemWeightPlaceholder: 'ኪ.ግ',
+    removeItem: 'እቃውን አስወግድ',
     package: 'ፓኬጅ',
     whatsInside: 'በሳጥኑ ውስጥ ምን አለ?',
     description: 'መግለጫ',
@@ -215,7 +234,7 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'ካስፈለገ የአገር መለያ ያካትቱ',
+    phoneHint: 'ተቀባዩ ቦቱን ካልጀመረ ደውለው ከፍቶ Start እንዲጫን ይጠይቁ።',
     orderCreated: 'ትዕዛዝ ተፈጥሯል!',
     parcelOnWay: 'ትረስት ኤክስፕረስ ይደውልልዎታል ወይም የማድረሻ ሹፌር ይመድባል።',
     tracking: 'ክትትል',
@@ -229,7 +248,7 @@ const I18N = {
     confirmOrderTitle: 'ትዕዛዝዎን ያረጋግጡ',
     confirmOrderText: 'ትረስት ኤክስፕረስ ይደውልልዎታል ወይም የማድረሻ ሹፌር በራስ-ሰር ይመድባል።',
     confirmOrderScan: 'ማጭበርበርን ለመከላከል የተመደበው ሹፌር ብቻ ትዕዛዙን መቃኘት አለበት። ስርዓቱ ሹፌሩን አረጋግጦ ማን እንደቃኘውና መቼ እንደተቃኘ ማሳወቅ አለበት።',
-    confirmOrderUpdates: 'ተቀባዩ በኤስኤምኤስ ወይም በቴሌግራም ማሳወቂያ እንዲደርሰው ስልኩ ያስፈልጋል።',
+    confirmOrderUpdates: 'የቴሌግራም ዝማኔ ለማግኘት ተቀባዩ @truest_et_bot ከፍቶ Start መጫን አለበት። ካልተመዘገበ ደውለው ይጠይቁ።',
     supportContact: 'ጥያቄ አለዎት? ትረስት ኤክስፕረስን ያግኙ',
     cancel: 'ይቅር',
     confirmCreate: 'አረጋግጥ እና ትዕዛዝ ፍጠር',
@@ -247,8 +266,9 @@ const I18N = {
     errPhone: 'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ',
     errDeliveryAddress: 'የተቀባዩን የማድረሻ አድራሻ ያስገቡ',
     errPickupLocation: 'የመውሰጃ ቦታዎን ያጋሩ ወይም አድራሻውን ያስገቡ',
-    errItem: 'እቃውን ይግለጹ (ቢያንስ 2 ፊደሎች)',
-    errWeight: 'ክብደቱ ከ 0.01 እስከ 5000 ኪ.ግ መሆን አለበት',
+    errItem: 'ለእያንዳንዱ እቃ ስም ያስገቡ (ቢያንስ 2 ፊደሎች)',
+    errWeight: 'የእያንዳንዱ ክብደት ከ0.01 እስከ 5000 ኪ.ግ መሆን አለበት፤ ድምሩም ከ5000 ኪ.ግ መብለጥ የለበትም',
+    errItemsLong: 'የእቃዎቹ ስሞች በጣም ረጅም ናቸው። አጭር አድርገው እንደገና ይሞክሩ።',
     errGeneric: 'ትዕዛዝ መፍጠር አልተቻለም',
   },
   om: {
@@ -264,6 +284,15 @@ const I18N = {
     phonePlaceholder: 'Lakkoofsa bilbilaa galchi',
     deliveryAddress: 'Teessoo geessuu',
     deliveryAddressPlaceholder: 'Teessoo fudhatamaa galchi',
+    receiverAddressHint: 'Teessoo dhumaa fudhatamaa sirrii galchi; kun bakka fudhatama kee irraa adda. Fageenyaa fi gatii geessuu shallaguuf gargaara.',
+    joinBot: 'Bani @truest_et_bot',
+    callReceiver: 'Fudhatamaa bilbili',
+    addItem: 'Meeshaa biraa dabali',
+    itemName: 'Maqaa meeshaa',
+    itemNamePlaceholder: 'Fakkeenyaaf, kophee',
+    itemWeight: 'Ulfaatina (filannoo)',
+    itemWeightPlaceholder: 'kg',
+    removeItem: 'Meeshaa haqi',
     package: 'Paakeejii',
     whatsInside: 'Sanduuqa keessa maal jira?',
     description: 'Ibsa',
@@ -294,7 +323,7 @@ const I18N = {
     stepLocation: 'Bakka',
     stepPhoto: 'Suuraa',
     stepPayment: 'Kaffaltii',
-    phoneHint: 'Yoo barbaachise koodii biyya dabaladhu',
+    phoneHint: 'Fudhatamaan boticha yoo hin jalqabin, bilbilii akka banee Start tuqu gaafadhu.',
     orderCreated: 'Ajajni uumame!',
     parcelOnWay: 'Trust Express siif bilbila ykn konkolaachisaa geejjibaa ramada.',
     tracking: 'Hordoffii',
@@ -308,7 +337,7 @@ const I18N = {
     confirmOrderTitle: 'Ajaja kee mirkaneessi',
     confirmOrderText: 'Trust Express siif bilbila ykn konkolaachisaa geejjibaa ofumaan ramada.',
     confirmOrderScan: 'Sobaa ittisuuf konkolaachisaan ramadame qofa ajaja kana iskanii gochuu qaba. Sirni konkolaachisaa mirkaneessee eenyu akka iskanii godhe fi yoom akka ta\'e sitti himuu qaba.',
-    confirmOrderUpdates: 'Lakkoofsi bilbilaa fudhataa ergaa SMS ykn Telegram akka argatuuf barbaachisa.',
+    confirmOrderUpdates: 'Odeeffannoo Telegram argachuuf fudhatamaan @truest_et_bot bane Start tuquu qaba. Yoo hin jalqabin bilbilii gaafadhu.',
     supportContact: 'Gaaffii qabdaa? Trust Express qunnami',
     cancel: 'Dhiisi',
     confirmCreate: 'Mirkaneessiitii ajaja uumi',
@@ -326,8 +355,9 @@ const I18N = {
     errPhone: 'Lakkoofsa bilbilaa Itoophiyaa sirrii galchi',
     errDeliveryAddress: 'Teessoo geessuu fudhataa galchi',
     errPickupLocation: 'Bakka fudhannaa qoodi ykn teessoo isaa galchi',
-    errItem: 'Meeshaa ibsi (yoo xiqqaate qubee 2)',
+    errItem: 'Meeshaa hundaaf maqaa galchi (yoo xiqqaate qubee 2)',
     errWeight: 'Ulfaatinni 0.01 fi 5000 kg gidduu ta\'uu qaba',
+    errItemsLong: 'Maqaan meeshaalee dheeraa dha. Gabaabsiitii irra deebi\'i yaali.',
     errGeneric: 'Ajaja uumuun hin milkoofne',
   },
   ti: {
@@ -343,6 +373,15 @@ const I18N = {
     phonePlaceholder: 'ቁጽሪ ተሌፎን ኣእቱ',
     deliveryAddress: 'ኣድራሻ መብጽሒ',
     deliveryAddressPlaceholder: 'ኣድራሻ መብጽሒ ተቐባሊ ኣእቱ',
+    receiverAddressHint: 'ትኽክለኛ ናይ ተቐባሊ መድረሻ ኣእቱ፤ እዚ ካብ ቦታ ምውሳድ ፍሉይ እዩ። ርሕቀትን ዋጋን ንምሕሳብ ይሕግዝ።',
+    joinBot: 'ክፈት @truest_et_bot',
+    callReceiver: 'ንተቐባሊ ደውል',
+    addItem: 'ካልእ ኣቕሓ ወስኽ',
+    itemName: 'ስም ኣቕሓ',
+    itemNamePlaceholder: 'ንኣብነት ጫማ',
+    itemWeight: 'ክብደት (ኣማራጺ)',
+    itemWeightPlaceholder: 'kg',
+    removeItem: 'ኣቕሓ ኣወግድ',
     package: 'ፓኬጅ',
     whatsInside: 'ኣብቲ ሳጹን እንታይ ኣሎ?',
     description: 'መግለጺ',
@@ -373,7 +412,7 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'እንተ ኣድልዩ ኮድ ሃገር ኣእቱ',
+    phoneHint: 'ተቐባሊ ነቲ ቦት እንተዘይጀሚሩ ደዊልካ ከፊቱ Start ክጥውቕ ሕተቶ።',
     orderCreated: 'ትእዛዝ ተፈጢሩ!',
     parcelOnWay: 'ትረስት ኤክስፕረስ ክድውለልካ ወይ ኣሽከርካሪ ክምድብ እዩ።',
     tracking: 'ክትትል',
@@ -387,7 +426,7 @@ const I18N = {
     confirmOrderTitle: 'ትእዛዝካ ኣረጋግጽ',
     confirmOrderText: 'ትረስት ኤክስፕረስ ክድውለልካ ወይ ኣሽከርካሪ ብኣውቶማቲክ ክምድብ እዩ።',
     confirmOrderScan: 'ምትላል ንምክልኻል እቲ ዝተመደበ ኣሽከርካሪ ጥራይ ነዚ ትእዛዝ ክስካን ኣለዎ። ስርዓቱ ነቲ ኣሽከርካሪ ከረጋግጽን መን ከም ዝሰካነን መዓስ ከም ዝተሰካነን ክሕብርን ኣለዎ።',
-    confirmOrderUpdates: 'ቁጽሪ ተሌፎን ተቐባሊ ንኤስኤምኤስ ወይ ቴሌግራም ሓበሬታ የድሊ።',
+    confirmOrderUpdates: 'ሓበሬታ Telegram ንምርካብ ተቐባሊ @truest_et_bot ከፊቱ Start ክጥውቕ ኣለዎ። እንተዘይተመዝጊቡ ደዊልካ ሕተቶ።',
     supportContact: 'ሕቶ ኣለካ? ትረስት ኤክስፕረስ ርኸብ',
     cancel: 'ሰርዝ',
     confirmCreate: 'ኣረጋግጽ እሞ ትእዛዝ ፍጠር',
@@ -422,6 +461,15 @@ const I18N = {
     phonePlaceholder: 'Geli lambarka telefoonka',
     deliveryAddress: 'Cinwaanka gaarsiinta',
     deliveryAddressPlaceholder: 'Geli cinwaanka qaataha',
+    receiverAddressHint: 'Geli goobta saxda ah ee qaataha, kana duwan goobta laga qaadayo. Waxay ka caawinaysaa xisaabinta masaafada iyo qiimaha.',
+    joinBot: 'Fur @truest_et_bot',
+    callReceiver: 'Wac qaataha',
+    addItem: 'Ku dar shay kale',
+    itemName: 'Magaca shayga',
+    itemNamePlaceholder: 'Tusaale, kabo',
+    itemWeight: 'Miisaanka (ikhtiyaari)',
+    itemWeightPlaceholder: 'kg',
+    removeItem: 'Ka saar shayga',
     package: 'Xirmo',
     whatsInside: 'Maxaa sanduuqa ku jira?',
     description: 'Sharaxaad',
@@ -452,7 +500,7 @@ const I18N = {
     stepLocation: 'Goobta',
     stepPhoto: 'Sawirka',
     stepPayment: 'Lacag-bixin',
-    phoneHint: 'Ku dar summadda waddanka haddii loo baahdo',
+    phoneHint: 'Haddii qaatahu uusan bot-ka bilaabin, wac oo weydii inuu furo oo taabto Start.',
     orderCreated: 'Dalabka waa la abuuray!',
     parcelOnWay: 'Trust Express way ku soo wici doontaa ama darawal ayay kuu qoondayn doontaa.',
     tracking: 'Raadraac',
@@ -466,7 +514,7 @@ const I18N = {
     confirmOrderTitle: 'Xaqiiji dalabkaaga',
     confirmOrderText: 'Trust Express way ku soo wici doontaa ama si otomaatig ah ayay darawal kuugu qoondeyn doontaa.',
     confirmOrderScan: 'Si khiyaano looga hortago, darawalka loo qoondeeyey oo keliya ayaa iskaan garaynaya dalabkan. Nidaamku waa inuu xaqiijiyaa darawalka oo kuu sheegaa qofka iskaan gareeyey iyo waqtiga.',
-    confirmOrderUpdates: 'Lambarka qaataha ayaa loo baahan yahay si loogu diro SMS ama Telegram, haddii adeeggu jiro.',
+    confirmOrderUpdates: 'Si uu u helo ogeysiisyada Telegram, qaatahu waa inuu furo @truest_et_bot oo taabto Start. Haddii uusan bilaabin, wac oo weydii.',
     supportContact: 'Su\'aal ma qabtaa? La xiriir Trust Express',
     cancel: 'Jooji',
     confirmCreate: 'Xaqiiji oo samee dalabka',
@@ -484,8 +532,8 @@ const I18N = {
     errPhone: 'Geli lambar telefoon Itoobiya oo sax ah',
     errDeliveryAddress: 'Geli cinwaanka qaataha',
     errPickupLocation: 'Wadaag goobta qaadista ama geli cinwaankeeda',
-    errItem: 'Sharax shayga (ugu yaraan 2 xaraf)',
-    errWeight: 'Miisaanku waa inuu u dhexeeyaa 0.01 iyo 5000 kg',
+    errItem: 'Geli magac shay kasta (ugu yaraan 2 xaraf)',
+    errWeight: 'Miisaan kasta oo la geliyo waa inuu u dhexeeyaa 0.01 iyo 5000 kg',
     errGeneric: 'Abuurista dalabka waa guuldareysatay',
   },
 };
@@ -656,6 +704,7 @@ let mbState = 'submit';
 let toastState = { key: null, vars: null };
 /* ── Form progress tracking ── */
 const CARD_ORDER = ['receiver', 'package', 'location', 'photo', 'payment'];
+let nextPackageItemId = 1;
 
 let formState = {
   receiver:   false,
@@ -676,10 +725,101 @@ function updateCardCompletion() {
   formState.receiver = fieldHasValue('receiverName') &&
     fieldHasValue('receiverPhone') &&
     fieldHasValue('receiverAddress');
-  formState.package = fieldHasValue('itemDescription') && fieldHasValue('weightKg');
+  const items = getPackageItems();
+  formState.package = items.length > 0 && items.every((item) => item.name.length >= 2);
   formState.location = (senderLat != null && senderLng != null) || fieldHasValue('senderAddress');
   formState.photo = !!uploadedPhotoUrl;
   formState.payment = true;
+}
+
+function addPackageItem() {
+  const container = document.getElementById('packageItems');
+  if (!container) return;
+
+  const itemId = nextPackageItemId++;
+  const row = document.createElement('div');
+  row.className = 'package-item-row';
+  row.dataset.packageItem = String(itemId);
+
+  const fields = document.createElement('div');
+  fields.className = 'package-item-fields';
+
+  const nameField = document.createElement('div');
+  nameField.className = 'field package-item-name-field';
+  const nameLabel = document.createElement('label');
+  nameLabel.htmlFor = `packageItemName-${itemId}`;
+  nameLabel.dataset.i18n = 'itemName';
+  nameLabel.textContent = t('itemName');
+  const nameInput = document.createElement('input');
+  nameInput.id = `packageItemName-${itemId}`;
+  nameInput.className = 'package-item-name';
+  nameInput.type = 'text';
+  nameInput.required = true;
+  nameInput.minLength = 2;
+  nameInput.maxLength = 100;
+  nameInput.dataset.i18nPlaceholder = 'itemNamePlaceholder';
+  nameInput.placeholder = t('itemNamePlaceholder');
+  nameInput.autocomplete = 'off';
+  nameField.append(nameLabel, nameInput);
+
+  const weightField = document.createElement('div');
+  weightField.className = 'field package-item-weight-field';
+  const weightLabel = document.createElement('label');
+  weightLabel.htmlFor = `packageItemWeight-${itemId}`;
+  weightLabel.dataset.i18n = 'itemWeight';
+  weightLabel.textContent = t('itemWeight');
+  const weightInput = document.createElement('input');
+  weightInput.id = `packageItemWeight-${itemId}`;
+  weightInput.className = 'package-item-weight';
+  weightInput.type = 'number';
+  weightInput.min = '0.01';
+  weightInput.max = '5000';
+  weightInput.step = '0.01';
+  weightInput.inputMode = 'decimal';
+  weightInput.dataset.i18nPlaceholder = 'itemWeightPlaceholder';
+  weightInput.placeholder = t('itemWeightPlaceholder');
+  weightField.append(weightLabel, weightInput);
+  fields.append(nameField, weightField);
+
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.className = 'remove-package-item';
+  removeButton.dataset.removePackageItem = '';
+  removeButton.dataset.i18nAriaLabel = 'removeItem';
+  removeButton.setAttribute('aria-label', t('removeItem'));
+  removeButton.title = t('removeItem');
+  removeButton.textContent = '×';
+  row.append(fields, removeButton);
+  container.append(row);
+  updateProgress();
+  nameInput.focus();
+}
+
+function getPackageItems() {
+  return [...document.querySelectorAll('.package-item-row')].map((row) => {
+    const name = row.querySelector('.package-item-name')?.value.trim() || '';
+    const weightInput = row.querySelector('.package-item-weight');
+    const weightValue = weightInput?.value.trim() || '';
+    const weightKg = weightValue ? Number(weightValue.replace(',', '.')) : null;
+    return { name, weightKg, weightInvalid: !!weightInput?.validity.badInput };
+  });
+}
+
+function updateReceiverCallLink() {
+  const link = document.getElementById('callReceiverLink');
+  const phone = document.getElementById('receiverPhone')?.value.replace(/\s/g, '') || '';
+  if (!link) return;
+  if (!/^(\+?251|0)?9\d{8}$/.test(phone)) {
+    link.hidden = true;
+    link.removeAttribute('href');
+    return;
+  }
+  const digits = phone.replace(/\D/g, '');
+  const international = digits.startsWith('251')
+    ? `+${digits}`
+    : `+251${digits.startsWith('0') ? digits.slice(1) : digits}`;
+  link.href = `tel:${international}`;
+  link.hidden = false;
 }
 
 function updateProgress() {
@@ -716,16 +856,25 @@ function validateField(id) {
   const fieldEl = el.closest('.field');
   if (!fieldEl) return true;
   fieldEl.classList.remove('valid');
+  if (el.classList.contains('package-item-weight')) {
+    const val = el.value.trim();
+    if (!val) return !el.validity.badInput;
+    const weight = Number(val.replace(',', '.'));
+    const ok = Number.isFinite(weight) && weight >= 0.01 && weight <= 5000;
+    if (ok) fieldEl.classList.add('valid');
+    return ok;
+  }
+  if (el.classList.contains('package-item-name')) {
+    const ok = el.value.trim().length >= 2;
+    if (ok) fieldEl.classList.add('valid');
+    return ok;
+  }
   if (!el.required) { fieldEl.classList.add('valid'); return true; }
   const val = el.value?.trim() || '';
   let ok = false;
   if (id === 'receiverName') ok = val.length >= 2;
   else if (id === 'receiverPhone') { const v = val.replace(/\s/g, ''); ok = /^(\+?251|0)?9\d{8}$/.test(v); }
-  else if (id === 'itemDescription') ok = val.length >= 2;
-  else if (id === 'weightKg') {
-    const w = parseFloat(val.replace(',', '.'));
-    ok = Number.isFinite(w) && w >= 0.01 && w <= 5000;
-  } else if (id === 'senderAddress') ok = true;
+  else if (id === 'senderAddress') ok = true;
   else ok = val.length > 0;
   if (ok) fieldEl.classList.add('valid');
   return ok;
@@ -765,10 +914,30 @@ function applyTranslations() {
 
   updateLocUI();
   updatePhotoName();
+  updatePackageItemTranslations();
+  updateReceiverCallLink();
   updateErrorUI();
   updateSuccessUI();
   updateMainButton();
   updateActiveLangOption();
+}
+
+function updatePackageItemTranslations() {
+  document.querySelectorAll('.package-item-row').forEach((row) => {
+    const nameLabel = row.querySelector('.package-item-name-field label');
+    const weightLabel = row.querySelector('.package-item-weight-field label');
+    const nameInput = row.querySelector('.package-item-name');
+    const weightInput = row.querySelector('.package-item-weight');
+    const removeButton = row.querySelector('.remove-package-item');
+    if (nameLabel) nameLabel.textContent = t('itemName');
+    if (weightLabel) weightLabel.textContent = t('itemWeight');
+    if (nameInput) nameInput.placeholder = t('itemNamePlaceholder');
+    if (weightInput) weightInput.placeholder = t('itemWeightPlaceholder');
+    if (removeButton) {
+      removeButton.setAttribute('aria-label', t('removeItem'));
+      removeButton.title = t('removeItem');
+    }
+  });
 }
 
 function updateThemeToggle() {
@@ -910,6 +1079,22 @@ function initForm() {
   const photoPreview = document.getElementById('photoPreview');
   const copyBtn = document.getElementById('copyBtn');
   const mb = tg?.MainButton;
+  const packageItems = document.getElementById('packageItems');
+  addPackageItem();
+
+  document.getElementById('addPackageItem')?.addEventListener('click', addPackageItem);
+  packageItems?.addEventListener('click', (event) => {
+    const removeButton = event.target.closest('[data-remove-package-item]');
+    if (!removeButton) return;
+    const rows = packageItems.querySelectorAll('.package-item-row');
+    const row = removeButton.closest('.package-item-row');
+    if (rows.length === 1) {
+      row.querySelectorAll('input').forEach((input) => { input.value = ''; });
+    } else {
+      row.remove();
+    }
+    updateProgress();
+  });
 
   const syncSubmitButton = () => {
     const canSubmit = !submitting;
@@ -986,7 +1171,10 @@ function initForm() {
   /* ── Phone format ── */
   const phoneInput = document.getElementById('receiverPhone');
   if (phoneInput) {
-    phoneInput.addEventListener('input', () => formatPhoneInput(phoneInput));
+    phoneInput.addEventListener('input', () => {
+      formatPhoneInput(phoneInput);
+      updateReceiverCallLink();
+    });
   }
 
   /* ── Photo remove ── */
@@ -1154,11 +1342,13 @@ async function handleSubmit(e) {
   updateErrorUI();
 
   const data = Object.fromEntries(new FormData(form).entries());
-  const weightKg = parseFloat(String(data.weightKg ?? '').replace(',', '.'));
   const receiverName = String(data.receiverName ?? '').trim();
   const receiverPhone = String(data.receiverPhone ?? '').replace(/\s/g, '');
   const receiverAddress = String(data.receiverAddress ?? '').trim();
-  const itemDescription = String(data.itemDescription ?? '').trim();
+  const items = getPackageItems();
+  const itemDescription = items.map((item) => item.name).join(', ');
+  const weighedItems = items.filter((item) => item.weightKg != null);
+  const weightKg = Number(weighedItems.reduce((total, item) => total + item.weightKg, 0).toFixed(2));
   const senderAddress = String(data.senderAddress ?? '').trim() || undefined;
 
   if (!receiverName || receiverName.length < 2) {
@@ -1173,10 +1363,15 @@ async function handleSubmit(e) {
   if (!senderAddress && (senderLat == null || senderLng == null)) {
     return showErrorKey('errPickupLocation');
   }
-  if (!itemDescription || itemDescription.length < 2) {
+  if (!items.length || items.some((item) => item.name.length < 2)) {
     return showErrorKey('errItem');
   }
-  if (!Number.isFinite(weightKg) || weightKg < 0.01 || weightKg > 5000) {
+  if (itemDescription.length > 255) {
+    return showErrorKey('errItemsLong');
+  }
+  if (items.some((item) => item.weightInvalid || (item.weightKg != null &&
+      (!Number.isFinite(item.weightKg) || item.weightKg < 0.01 || item.weightKg > 5000))) ||
+      (weighedItems.length > 0 && weightKg > 5000)) {
     return showErrorKey('errWeight');
   }
 
@@ -1185,7 +1380,11 @@ async function handleSubmit(e) {
     receiverPhone,
     receiverAddress,
     itemDescription,
-    weightKg,
+    items: items.map((item) => ({
+      name: item.name,
+      ...(item.weightKg != null ? { weightKg: item.weightKg } : {}),
+    })),
+    ...(weighedItems.length > 0 ? { weightKg } : {}),
     paymentParty: data.paymentParty === 'RECEIVER' ? 'RECEIVER' : 'SENDER',
     ...(senderAddress ? { senderAddress } : {}),
     ...(senderLat != null && senderLng != null ? { senderLat, senderLng } : {}),
@@ -1328,8 +1527,9 @@ const FIELD_FOR_ERROR = {
   errPhone: 'receiverPhone',
   errDeliveryAddress: 'receiverAddress',
   errPickupLocation: 'senderAddress',
-  errItem: 'itemDescription',
-  errWeight: 'weightKg',
+  errItem: 'packageItems',
+  errWeight: 'packageItems',
+  errItemsLong: 'packageItems',
 };
 
 function showErrorKey(key, vars) {
@@ -1340,7 +1540,12 @@ function showErrorKey(key, vars) {
   document.querySelectorAll('.field').forEach((f) => f.classList.remove('field-error'));
   const fieldId = FIELD_FOR_ERROR[key];
   if (fieldId) {
-    const el = document.getElementById(fieldId);
+    const el = fieldId === 'packageItems'
+      ? key === 'errWeight'
+        ? [...document.querySelectorAll('.package-item-weight')].find((input) =>
+          input.validity.badInput || input.value.trim() !== '')
+        : document.querySelector('.package-item-name')
+      : document.getElementById(fieldId);
     if (el) {
       el.closest('.field')?.classList.add('field-error');
       el.focus();
