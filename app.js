@@ -29,9 +29,10 @@ function applyTheme() {
   root.style.setProperty('--mb-height', tg ? '72px' : '0px');
 
   // Derived card bg with slight opacity from bg color when possible
-  root.style.setProperty('--bg', p.bg_color || '#f0fdf4');
-  root.style.setProperty('--text', p.text_color || '#0f172a');
-  root.style.setProperty('--text-light', p.hint_color || '#64748b');
+  root.style.setProperty('--bg', p.bg_color || '#ffffff');
+  root.style.setProperty('--card-bg', p.bg_color || '#ffffff');
+  root.style.setProperty('--text', p.text_color || '#000000');
+  root.style.setProperty('--text-light', p.hint_color || '#666666');
 
   // Native MainButton colors
   try {
@@ -444,7 +445,7 @@ function detectLang() {
 const confettiCanvas = document.getElementById('confettiCanvas');
 let confettiCtx = null;
 let confettiAnim = null;
-const CONFETTI_COLORS = ['#16a34a', '#f59e0b', '#22d3ee', '#f472b6', '#a78bfa', '#34d399', '#f87171', '#fbbf24'];
+const CONFETTI_COLORS = ['var(--tg-button)', 'var(--tg-text)', 'var(--tg-hint)'];
 
 function initConfetti() {
   if (!confettiCanvas) return;
@@ -474,7 +475,10 @@ class ConfettiPiece {
     this.rot = Math.random() * 360;
     this.vrot = (Math.random() - 0.5) * 20;
     this.size = Math.random() * 8 + 6;
-    this.color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+    const raw = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+    this.color = raw.startsWith('var(')
+      ? getComputedStyle(document.documentElement).getPropertyValue(raw.slice(4, -1)).trim() || '#ffffff'
+      : raw;
     this.opacity = Math.random() * 0.5 + 0.5;
   }
   update() {
@@ -1115,7 +1119,7 @@ function showErrorKey(key, vars) {
 async function uploadPhoto(file) {
   const fd = new FormData();
   fd.append('file', file);
-  const res = await fetch(`${API_BASE}/api/v1/uploads`, {
+  const res = await fetch(`${API_BASE}/api/v1/telegram/webapp/uploads`, {
     method: 'POST',
     headers: { Authorization: `tma ${tg?.initData ?? ''}` },
     body: fd,
