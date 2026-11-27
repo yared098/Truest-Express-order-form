@@ -1,4 +1,24 @@
 const API_BASE = 'https://api.truestexpress.smrestaurant.com';
+const THEME_STORAGE_KEY = 'te_form_theme';
+const TELEGRAM_THEME_PROPERTIES = [
+  '--tg-bg',
+  '--tg-text',
+  '--tg-hint',
+  '--tg-link',
+  '--tg-button',
+  '--tg-button-text',
+  '--bg',
+  '--text',
+  '--text-light',
+  '--card-bg',
+  '--border',
+];
+
+let themeMode = 'system';
+try {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === 'light' || savedTheme === 'dark') themeMode = savedTheme;
+} catch {}
 
 // ═════════════════════════════════════════════════════════════════════════════════════
 // TELEGRAM BOOTSTRAP + THEME
@@ -11,51 +31,61 @@ if (tg) {
   } catch {}
 }
 
-/** Apply Telegram themeParams as CSS variables so the app matches the user's TG theme. */
+/** Apply Telegram's theme by default, while allowing an explicit light/dark choice. */
 function applyTheme() {
-  if (!tg?.themeParams) return;
   const root = document.documentElement;
-  const p = tg.themeParams;
-  const set = (name, val) => { if (val) root.style.setProperty(name, val); };
+  const systemTheme = tg?.colorScheme ||
+    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const activeTheme = themeMode === 'system' ? systemTheme : themeMode;
+  root.dataset.theme = activeTheme;
 
-  set('--tg-bg', p.bg_color);
-  set('--tg-text', p.text_color);
-  set('--tg-hint', p.hint_color);
-  set('--tg-link', p.link_color);
-  set('--tg-button', p.button_color);
-  set('--tg-button-text', p.button_text_color);
+  if (themeMode === 'system' && tg?.themeParams) {
+    const p = tg.themeParams;
+    const set = (name, val) => { if (val) root.style.setProperty(name, val); };
+    set('--tg-bg', p.bg_color);
+    set('--tg-text', p.text_color);
+    set('--tg-hint', p.hint_color);
+    set('--tg-link', p.link_color);
+    set('--tg-button', p.button_color);
+    set('--tg-button-text', p.button_text_color);
+    set('--bg', p.bg_color);
+    set('--text', p.text_color);
+    set('--text-light', p.hint_color);
+    set('--card-bg', p.bg_color);
+    set('--border', activeTheme === 'dark' ? '#35423c' : '#e5ece8');
+  } else {
+    TELEGRAM_THEME_PROPERTIES.forEach((property) => root.style.removeProperty(property));
+  }
 
   // Reserve space for the native Telegram MainButton so the form is never covered
   root.style.setProperty('--mb-height', tg ? '72px' : '0px');
 
-  // Derived card bg with slight opacity from bg color when possible
-  root.style.setProperty('--bg', p.bg_color || '#ffffff');
-  root.style.setProperty('--card-bg', p.bg_color || '#ffffff');
-  root.style.setProperty('--text', p.text_color || '#000000');
-  root.style.setProperty('--text-light', p.hint_color || '#666666');
-
-  // Native MainButton colors
+  const styles = getComputedStyle(root);
+  const buttonColor = styles.getPropertyValue('--tg-button').trim();
+  const buttonTextColor = styles.getPropertyValue('--tg-button-text').trim();
   try {
-    tg.MainButton.setColor(p.button_color || '#16a34a');
-    tg.MainButton.setTextColor(p.button_text_color || '#ffffff');
+    tg?.MainButton?.setColor(buttonColor);
+    tg?.MainButton?.setTextColor(buttonTextColor);
   } catch {}
 
   // Header / background color — only supported in Telegram WebApp >= 6.2.
   // On older clients (e.g. v6.0) these are no-ops; our CSS variables handle theming.
-  const tgVersion = (tg.version || '').split('.').map(Number);
+  const tgVersion = (tg?.version || '').split('.').map(Number);
   const supportsNativeColors = tgVersion.length >= 2 &&
     (tgVersion[0] > 6 || (tgVersion[0] === 6 && tgVersion[1] >= 2));
   if (supportsNativeColors) {
-    try { tg.setHeaderColor(p.bg_color || '#16a34a'); } catch {}
-    try { tg.setBackgroundColor(p.bg_color || '#f0fdf4'); } catch {}
+    try { tg.setHeaderColor(styles.getPropertyValue('--bg').trim()); } catch {}
+    try { tg.setBackgroundColor(styles.getPropertyValue('--bg').trim()); } catch {}
   }
-
-  // Re-apply translations so dynamic text picks up new colors
-  applyTranslations();
 }
 
 if (tg) {
-  try { tg.onEvent('themeChanged', applyTheme); } catch {}
+  try {
+    tg.onEvent('themeChanged', () => {
+      applyTheme();
+      updateThemeToggle();
+    });
+  } catch {}
   // applyTheme() is invoked later, after I18N/t/currentLang are defined (below).
 }
 
@@ -71,15 +101,15 @@ const I18N = {
     receiver: 'Receiver',
     whoReceives: 'Who receives the package?',
     fullName: 'Full name',
-    namePlaceholder: 'e.g. Abebe Kebede',
+    namePlaceholder: 'Enter full name',
     phoneNumber: 'Phone number',
-    phonePlaceholder: 'e.g. 0912345678',
+    phonePlaceholder: 'Optional',
     package: 'Package',
     whatsInside: "What's inside the box?",
     description: 'Description',
-    descriptionPlaceholder: 'e.g. Documents, shoes, mobile phone…',
+    descriptionPlaceholder: 'Describe the parcel contents',
     weight: 'Weight',
-    weightPlaceholder: 'e.g. 1.5',
+    weightPlaceholder: 'Weight in kg',
     pickupLocation: 'Pickup location',
     whereCollect: 'Where should we collect it?',
     optional: 'Optional',
@@ -87,7 +117,7 @@ const I18N = {
     locationNotShared: "Not shared — we'll use your saved address",
     or: 'or',
     typeAddress: 'Type pickup address',
-    addressPlaceholder: 'e.g. Bole, Addis Ababa',
+    addressPlaceholder: 'Enter pickup address',
     photoOfItem: 'Photo of item',
     helpsCouriers: 'Helps couriers identify it',
     tapToAdd: 'Tap to add a photo',
@@ -104,7 +134,7 @@ const I18N = {
     stepLocation: 'Location',
     stepPhoto: 'Photo',
     stepPayment: 'Payment',
-    phoneHint: 'Ethiopian format: 09XXXXXXX',
+    phoneHint: 'Include country code if needed',
     orderCreated: 'Order created!',
     parcelOnWay: 'Your parcel is on its way 🎉',
     tracking: 'Tracking',
@@ -115,6 +145,8 @@ const I18N = {
     close: 'Close',
     notInTelegram: 'This form only works inside Telegram. Open the bot and tap "New order".',
     chooseLanguage: 'Choose language',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
     getting: '⏳ Getting…',
     reshareLocation: '📍 Re-share',
     retryLocation: '📍 Retry',
@@ -124,7 +156,7 @@ const I18N = {
     uploadFailed: '⚠️ Photo upload failed — order can still be created',
     copiedToast: '✓ Copied to clipboard',
     errName: 'Receiver name must be at least 2 characters',
-    errPhone: 'Use a valid Ethiopian phone, e.g. 0912345678',
+    errPhone: 'Enter a valid Ethiopian phone number',
     errItem: 'Describe the item (at least 2 characters)',
     errWeight: 'Weight must be between 0.01 and 5000 kg',
     errGeneric: 'Failed to create order',
@@ -137,15 +169,15 @@ const I18N = {
     receiver: 'ተቀባይ',
     whoReceives: 'ፓርሴሉን ማን ይቀበላል?',
     fullName: 'ሙሉ ስም',
-    namePlaceholder: 'ለምሳሌ አበበ ከበደ',
+    namePlaceholder: 'ሙሉ ስም ያስገቡ',
     phoneNumber: 'የስልክ ቁጥር',
-    phonePlaceholder: 'ለምሳሌ 0912345678',
+    phonePlaceholder: 'አማራጭ',
     package: 'ፓኬጅ',
     whatsInside: 'በሳጥኑ ውስጥ ምን አለ?',
     description: 'መግለጫ',
-    descriptionPlaceholder: 'ለምሳሌ ሰነዶች፣ ጫማዎች፣ ሞባይል ስልክ…',
+    descriptionPlaceholder: 'የፓርሴሉን ይዘት ይግለጹ',
     weight: 'ክብደት',
-    weightPlaceholder: 'ለምሳሌ 1.5',
+    weightPlaceholder: 'ክብደት በኪ.ግ',
     pickupLocation: 'የመውሰጃ ቦታ',
     whereCollect: 'የት እንወስደው?',
     optional: 'አማራጭ',
@@ -153,7 +185,7 @@ const I18N = {
     locationNotShared: 'አልተጋራም — ያስቀመጡትን አድራሻ እንጠቀማለን',
     or: 'ወይም',
     typeAddress: 'የመውሰጃ አድራሻ ይተይቡ',
-    addressPlaceholder: 'ለምሳሌ ቦሌ፣ አዲስ አበባ',
+    addressPlaceholder: 'የመውሰጃ አድራሻ ያስገቡ',
     photoOfItem: 'የእቃው ፎቶ',
     helpsCouriers: 'ሹፌሮች እንዲለዩት ይረዳል',
     tapToAdd: 'ፎቶ ለመጨመር ይንኩ',
@@ -170,7 +202,7 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'የኢትዮጵያ ቅንብር: 09XXXXXXX',
+    phoneHint: 'ካስፈለገ የአገር መለያ ያካትቱ',
     orderCreated: 'ትዕዛዝ ተፈጥሯል!',
     parcelOnWay: 'ፓርሴልዎ በመንገድ ላይ ነው 🎉',
     tracking: 'ክትትል',
@@ -181,6 +213,8 @@ const I18N = {
     close: 'ዝጋ',
     notInTelegram: 'ይህ ቅጽ የሚሰራው በቴሌግራም ውስጥ ብቻ ነው። ቦቱን ከፍተው \"አዲስ ትዕዛዝ\" ይጫኑ።',
     chooseLanguage: 'ቋንቋ ይምረጡ',
+    switchToLight: 'ወደ ብርሃን ሁነታ ቀይር',
+    switchToDark: 'ወደ ጨለማ ሁነታ ቀይር',
     getting: '⏳ በማግኘት ላይ…',
     reshareLocation: '📍 እንደገና አጋራ',
     retryLocation: '📍 እንደገና ሞክር',
@@ -190,7 +224,7 @@ const I18N = {
     uploadFailed: '⚠️ ፎቶ መጫን አልተሳካም — ትዕዛዙ ያለ ፎቶ ሊፈጠር ይችላል',
     copiedToast: '✓ ወደ ቅንጥብ ሰሌዳ ተቀድቷል',
     errName: 'የተቀባዩ ስም ቢያንስ 2 ፊደሎች መሆን አለበት',
-    errPhone: 'ትክክለኛ የኢትዮጵያ ስልክ ያስገቡ፣ ለምሳሌ 0912345678',
+    errPhone: 'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ',
     errItem: 'እቃውን ይግለጹ (ቢያንስ 2 ፊደሎች)',
     errWeight: 'ክብደቱ ከ 0.01 እስከ 5000 ኪ.ግ መሆን አለበት',
     errGeneric: 'ትዕዛዝ መፍጠር አልተቻለም',
@@ -203,15 +237,15 @@ const I18N = {
     receiver: 'Fudhatamaa',
     whoReceives: 'Paakeejii eenyu fudhata?',
     fullName: 'Maqaa guutuu',
-    namePlaceholder: 'fkn Abebe Kebede',
+    namePlaceholder: 'Maqaa guutuu galchi',
     phoneNumber: 'Lakkoofsa bilbilaa',
-    phonePlaceholder: 'fkn 0912345678',
+    phonePlaceholder: 'Filannoo',
     package: 'Paakeejii',
     whatsInside: 'Sanduuqa keessa maal jira?',
     description: 'Ibsa',
-    descriptionPlaceholder: 'fkn Sanadoota, kophee, bilbila…',
+    descriptionPlaceholder: 'Qabiyyee paakeejii ibsi',
     weight: 'Ulfaatina',
-    weightPlaceholder: 'fkn 1.5',
+    weightPlaceholder: 'Ulfaatina kg keessatti',
     pickupLocation: 'Bakka fudhatamaa',
     whereCollect: 'Eessatti fudhanna?',
     optional: 'Filannoo',
@@ -219,7 +253,7 @@ const I18N = {
     locationNotShared: 'Hin qoodamne — teessoo kuufame fayyadamna',
     or: 'ykn',
     typeAddress: 'Teessoo fudhatamaa barreessi',
-    addressPlaceholder: 'fkn Bole, Finfinnee',
+    addressPlaceholder: 'Teessoo fudhatamaa galchi',
     photoOfItem: 'Suuraa meeshaa',
     helpsCouriers: 'Kooriyeroota adda baasan gargaara',
     tapToAdd: 'Suuraa dabaluuf tuqi',
@@ -236,7 +270,7 @@ const I18N = {
     stepLocation: 'Bakka',
     stepPhoto: 'Suuraa',
     stepPayment: 'Kaffaltii',
-    phoneHint: 'Itoophiyaa qabu: 09XXXXXXX',
+    phoneHint: 'Yoo barbaachise koodii biyya dabaladhu',
     orderCreated: 'Ajajni uumame!',
     parcelOnWay: 'Paakeejiin kee karaa irra jira 🎉',
     tracking: 'Hordoffii',
@@ -247,6 +281,8 @@ const I18N = {
     close: 'Cufi',
     notInTelegram: 'Foormiin kun Telegram keessatti qofa hojjeta. Botii baniitii \"Ajaja Haaraa\" tuqi.',
     chooseLanguage: 'Afaan filadhu',
+    switchToLight: 'Gara haalata ifaatti jijjiiri',
+    switchToDark: 'Gara haalata dukkanaatti jijjiiri',
     getting: '⏳ Argachaa jira…',
     reshareLocation: '📍 Irra deebi\'ii qoodi',
     retryLocation: '📍 Irra deebi\'ii yaali',
@@ -256,7 +292,7 @@ const I18N = {
     uploadFailed: '⚠️ Suuraa olkaa\'uun hin milkoofne — ajajni suuraa malee uumamuu danda\'a',
     copiedToast: '✓ Gara clipboardiin ergame',
     errName: 'Maqaan fudhatamaa yoo xiqqaate qubee 2 ta\'uu qaba',
-    errPhone: 'Bilbila Itoophiyaa sirrii galchi, fkn 0912345678',
+    errPhone: 'Lakkoofsa bilbilaa Itoophiyaa sirrii galchi',
     errItem: 'Meeshaa ibsi (yoo xiqqaate qubee 2)',
     errWeight: 'Ulfaatinni 0.01 fi 5000 kg gidduu ta\'uu qaba',
     errGeneric: 'Ajaja uumuun hin milkoofne',
@@ -269,15 +305,15 @@ const I18N = {
     receiver: 'ተቐባሊ',
     whoReceives: 'ነቲ ፓርሴል መን ይቕበሎ?',
     fullName: 'ምሉእ ስም',
-    namePlaceholder: 'ኣብነት ኣበበ ከበደ',
+    namePlaceholder: 'ምሉእ ስም ኣእቱ',
     phoneNumber: 'ቁጽሪ ተሌፎን',
-    phonePlaceholder: 'ኣብነት 0912345678',
+    phonePlaceholder: 'ኣማራጺ',
     package: 'ፓኬጅ',
     whatsInside: 'ኣብቲ ሳጹን እንታይ ኣሎ?',
     description: 'መግለጺ',
-    descriptionPlaceholder: 'ኣብነት ሰነዳት፣ ሸማታት፣ ሞባይል…',
+    descriptionPlaceholder: 'ትሕዝቶ እቲ ፓርሰል ግለጽ',
     weight: 'ክብደት',
-    weightPlaceholder: 'ኣብነት 1.5',
+    weightPlaceholder: 'ክብደት ብኪ.ግ',
     pickupLocation: 'ቦታ መውሰዲ',
     whereCollect: 'ኣበይ ክንወስዶ?',
     optional: 'ኣማራጺ',
@@ -285,7 +321,7 @@ const I18N = {
     locationNotShared: 'ኣይተኻፈለን — እቲ ተቐሚጡ ዘሎ ኣድራሻ ንጥቀም',
     or: 'ወይ',
     typeAddress: 'ኣድራሻ መውሰዲ ጽሓፍ',
-    addressPlaceholder: 'ኣብነት ቦሌ፣ ኣዲስ ኣበባ',
+    addressPlaceholder: 'ኣድራሻ መውሰዲ ኣእቱ',
     photoOfItem: 'ስእሊ እታ ኣቕሓ',
     helpsCouriers: 'ንኣሽያጭታት ንኽለልዩ ይሕግዝ',
     tapToAdd: 'ስእሊ ንምውሳኽ ተጠውቕ',
@@ -302,7 +338,7 @@ const I18N = {
     stepLocation: 'ቦታ',
     stepPhoto: 'ፎቶ',
     stepPayment: 'ክፍሊት',
-    phoneHint: 'ኢትዮጵያ ቅንብር: 09XXXXXXX',
+    phoneHint: 'እንተ ኣድልዩ ኮድ ሃገር ኣእቱ',
     orderCreated: 'ትእዛዝ ተፈጢሩ!',
     parcelOnWay: 'ፓርሴልካ ኣብ መንገዲ ኣሎ 🎉',
     tracking: 'ክትትል',
@@ -313,6 +349,8 @@ const I18N = {
     close: 'ዕጸው',
     notInTelegram: 'እዚ ቅጥዒ ኣብ Telegram ጥራይ ይሰርሕ። ቦት ከፊትካ \"ሓድሽ ትእዛዝ\" ጠውቕ።',
     chooseLanguage: 'ቋንቋ ምረጽ',
+    switchToLight: 'ናብ ብርሃን ስርዓት ቀይር',
+    switchToDark: 'ናብ ጸልማት ስርዓት ቀይር',
     getting: '⏳ ይርከብ ኣሎ…',
     reshareLocation: '📍 እንደገና ኣካፍል',
     retryLocation: '📍 እንደገና ፈትን',
@@ -322,7 +360,7 @@ const I18N = {
     uploadFailed: '⚠️ ስእሊ ምጽዓን ኣይተዓወተን — ትእዛዝ ብዘይ ስእሊ ክፍጠር ይኽእል',
     copiedToast: '✓ ናብ ቅንጥብ ሰሌዳ ተቐዲሑ',
     errName: 'ስም ተቐባሊ ብውሕዱ 2 ፊደላት ክኸውን ኣለዎ',
-    errPhone: 'ቅኑዕ ስልኪ ኢትዮጵያ ኣእቱ፣ ኣብነት 0912345678',
+    errPhone: 'ቅኑዕ ቁጽሪ ስልኪ ኢትዮጵያ ኣእቱ',
     errItem: 'እታ ኣቕሓ ግለጽ (ብውሕዱ 2 ፊደላት)',
     errWeight: 'ክብደት ካብ 0.01 ክሳብ 5000 kg ክኸውን ኣለዎ',
     errGeneric: 'ትዕዛዝ ምፍጣር ኣይተኻእለን',
@@ -335,15 +373,15 @@ const I18N = {
     receiver: 'Qaataha',
     whoReceives: 'Yaa qaadanaya xirmada?',
     fullName: 'Magaca oo buuxa',
-    namePlaceholder: 'tusaale Abebe Kebede',
+    namePlaceholder: 'Geli magaca oo buuxa',
     phoneNumber: 'Lambarka telefoonka',
-    phonePlaceholder: 'tusaale 0912345678',
+    phonePlaceholder: 'Ikhtiyaari',
     package: 'Xirmo',
     whatsInside: 'Maxaa sanduuqa ku jira?',
     description: 'Sharaxaad',
-    descriptionPlaceholder: 'tusaale Dukumentiyo, kabo, telefoon…',
+    descriptionPlaceholder: 'Sharax waxa ku jira xirmada',
     weight: 'Miisaanka',
-    weightPlaceholder: 'tusaale 1.5',
+    weightPlaceholder: 'Miisaanka kg ahaan',
     pickupLocation: 'Goobta qaadista',
     whereCollect: 'Xaggee ka soo qaadnaa?',
     optional: 'Ikhtiyaari',
@@ -351,7 +389,7 @@ const I18N = {
     locationNotShared: 'Lama wadaagin — waxaan isticmaali doonaa cinwaankaaga kaydsan',
     or: 'ama',
     typeAddress: 'Qor cinwaanka qaadista',
-    addressPlaceholder: 'tusaale Bole, Addis Ababa',
+    addressPlaceholder: 'Geli cinwaanka qaadista',
     photoOfItem: 'Sawirka shayga',
     helpsCouriers: 'Waxay ka caawinaysaa rarayaasha inay gartaan',
     tapToAdd: 'Taabo si aad sawir u darto',
@@ -368,7 +406,7 @@ const I18N = {
     stepLocation: 'Goobta',
     stepPhoto: 'Sawirka',
     stepPayment: 'Lacag-bixin',
-    phoneHint: 'Qabu Itoobiya: 09XXXXXXX',
+    phoneHint: 'Ku dar summadda waddanka haddii loo baahdo',
     orderCreated: 'Dalabka waa la abuuray!',
     parcelOnWay: 'Xirmadaada waddada ayay ku jirtaa 🎉',
     tracking: 'Raadraac',
@@ -379,6 +417,8 @@ const I18N = {
     close: 'Xidh',
     notInTelegram: 'Foomkani wuxuu ku shaqeeyaa Telegram oo keliya. Fur bot-ka oo taabo "Dalab Cusub".',
     chooseLanguage: 'Dooro luqad',
+    switchToLight: 'U beddel muuqaalka iftiinka',
+    switchToDark: 'U beddel muuqaalka mugdiga',
     getting: '⏳ Waa la helayaa…',
     reshareLocation: '📍 Dib u wadaag',
     retryLocation: '📍 Dib u tijaabi',
@@ -388,7 +428,7 @@ const I18N = {
     uploadFailed: '⚠️ Soo gelinta sawirka waa guuldareysatay — dalabka wali waa la abuuri karaa',
     copiedToast: '✓ Loo koobiyeeyay sabuuradda',
     errName: 'Magaca qaataha waa inuu ahaadaa ugu yaraan 2 xaraf',
-    errPhone: 'Isticmaal telefoon Itoobiya sax ah, tusaale 0912345678',
+    errPhone: 'Geli lambar telefoon Itoobiya oo sax ah',
     errItem: 'Sharax shayga (ugu yaraan 2 xaraf)',
     errWeight: 'Miisaanku waa inuu u dhexeeyaa 0.01 iyo 5000 kg',
     errGeneric: 'Abuurista dalabka waa guuldareysatay',
@@ -533,6 +573,8 @@ const successScreen = document.getElementById('success-screen');
 const form = document.getElementById('order-form');
 const errorEl = document.getElementById('error');
 const greeting = document.getElementById('greeting');
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
 
 const langTrigger = document.getElementById('langTrigger');
 const langTriggerLabel = document.getElementById('langTriggerLabel');
@@ -652,6 +694,7 @@ function applyTranslations() {
     if (key) el.setAttribute('placeholder', t(key));
   });
   langTriggerLabel.textContent = LANG_CODES[currentLang] || 'EN';
+  updateThemeToggle();
 
   const tgUser = tg?.initDataUnsafe?.user;
   if (tgUser?.first_name) {
@@ -664,6 +707,15 @@ function applyTranslations() {
   updateSuccessUI();
   updateMainButton();
   updateActiveLangOption();
+}
+
+function updateThemeToggle() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const label = t(isDark ? 'switchToLight' : 'switchToDark');
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.title = label;
+  themeIcon.textContent = isDark ? '☀' : '☾';
 }
 
 function setLang(lang, { persist = true } = {}) {
@@ -727,6 +779,21 @@ document.querySelectorAll('.lang-option').forEach((btn) => {
     setLang(lang);
     langModal.hidden = true;
   });
+});
+
+themeToggle.addEventListener('click', () => {
+  themeMode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(THEME_STORAGE_KEY, themeMode); } catch {}
+  applyTheme();
+  updateThemeToggle();
+  haptic('selection');
+});
+
+const systemThemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+systemThemeQuery?.addEventListener('change', () => {
+  if (themeMode !== 'system') return;
+  applyTheme();
+  updateThemeToggle();
 });
 
 function updateActiveLangOption() {
