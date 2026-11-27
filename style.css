@@ -212,10 +212,13 @@ a { color: var(--tg-link); text-decoration: none; }
 }
 .field .input-wrap:focus-within .input-icon { color: var(--tg-button); }
 .receiver-contact-actions { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 2px 2px 0; }
-.receiver-contact-actions a {
+.receiver-contact-actions a,
+.receiver-contact-actions button {
   font-size: 10px; font-weight: 800; color: var(--tg-link); text-decoration: underline;
   text-underline-offset: 2px;
 }
+.receiver-contact-actions button { padding: 0; cursor: pointer; }
+.receiver-contact-actions button:focus-visible { outline: 2px solid var(--tg-button); outline-offset: 3px; border-radius: 2px; }
 .receiver-address-hint { padding-top: 5px; }
 .field input[type='number']::-webkit-outer-spin-button,
 .field input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

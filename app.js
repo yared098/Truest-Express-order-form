@@ -144,6 +144,9 @@ const I18N = {
     joinBot: 'Open @truest_et_bot',
     callReceiver: 'Call receiver',
     inviteBySms: 'Invite by SMS',
+    shareInTelegram: 'Share in Telegram',
+    inviteCopied: 'Invitation copied. Open Messages, choose the receiver, and paste it.',
+    smsUnavailable: 'Sharing is not available. Copy this invitation and send it from your messaging app.',
     smsInviteMessage: 'Trust Express: You are the receiver for a delivery. Join our Telegram bot @truest_et_bot to receive your delivery location and order updates: https://t.me/truest_et_bot. Tap Start to register.',
     addItem: 'Add another item',
     itemName: 'Item name',
@@ -204,6 +207,9 @@ const I18N = {
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ተቀባዩን ደውል',
     inviteBySms: 'በSMS ጋብዝ',
+    shareInTelegram: 'በቴሌግራም አጋራ',
+    inviteCopied: 'ግብዣው ተቀድቷል። Messages ከፍተው ተቀባዩን ይምረጡና ይለጥፉ።',
+    smsUnavailable: 'ማጋራት አይቻልም። ይህን ግብዣ ቀድተው በመልዕክት መተግበሪያ ይላኩ።',
     smsInviteMessage: 'ትረስት ኤክስፕረስ፦ የመላኪያ ትዕዛዝ ተቀባይ ነዎት። የትዕዛዝ ዝማኔና የማድረሻ ቦታ ለማግኘት @truest_et_bot ይቀላቀሉ፦ https://t.me/truest_et_bot። Start በመጫን ይመዝገቡ።',
     addItem: 'ሌላ እቃ ጨምር',
     itemName: 'የእቃ ስም',
@@ -299,6 +305,9 @@ const I18N = {
     joinBot: 'Bani @truest_et_bot',
     callReceiver: 'Fudhatamaa bilbili',
     inviteBySms: 'SMSn affeeri',
+    shareInTelegram: 'Telegram irratti qoodi',
+    inviteCopied: 'Affeerraan waraabameera. Ergaa bani, fudhataa filadhu, maxxansi.',
+    smsUnavailable: 'Qooduun hin danda\u2019amne. Affeerraa kana waraabiitii appii ergaa keetiin ergi.',
     smsInviteMessage: 'Trust Express: Ati fudhatamaa geejjibaa ti. Odeeffannoo ajajaa fi bakka geessuu argachuuf @truest_et_bot https://t.me/truest_et_bot irratti makami. Galmaa\u2019uuf Start tuqi.',
     addItem: 'Meeshaa biraa dabali',
     itemName: 'Maqaa meeshaa',
@@ -394,6 +403,9 @@ const I18N = {
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ንተቐባሊ ደውል',
     inviteBySms: 'ብSMS ዓድም',
+    shareInTelegram: 'ብTelegram ኣካፍል',
+    inviteCopied: 'ዕድመ ተቐዲሑ። Messages ክፈት፣ ተቐባሊ ምረጽን ለጥፍን።',
+    smsUnavailable: 'ምክፋል ኣይከኣልን። ነዚ ዕድመ ቅዳሕካ ብመልእኽቲ ስደዶ።',
     smsInviteMessage: 'Trust Express፦ ናይ ምብጻሕ ተቐባሊ ኢኻ። ናይ ትእዛዝ ሓበሬታን ናይ መብጽሒ ቦታን ንምርካብ @truest_et_bot ተጸንበር፦ https://t.me/truest_et_bot። Start ጠዊቕካ ተመዝገብ።',
     addItem: 'ካልእ ኣቕሓ ወስኽ',
     itemName: 'ስም ኣቕሓ',
@@ -488,6 +500,9 @@ const I18N = {
     joinBot: 'Fur @truest_et_bot',
     callReceiver: 'Wac qaataha',
     inviteBySms: 'SMS ku casuum',
+    shareInTelegram: 'Telegram ku wadaag',
+    inviteCopied: 'Casuumadda waa la koobiyeeyay. Fur Messages, dooro qaataha, kadibna ku dheji.',
+    smsUnavailable: 'Wadaagistu ma shaqaynayso. Koobi casuumaddan oo ku dir app-ka fariimaha.',
     smsInviteMessage: 'Trust Express: Waxaad tahay qaataha keenista. Ku biir bot-ka Telegram-ka @truest_et_bot si aad u hesho goobta keenista iyo xogta dalabka: https://t.me/truest_et_bot. Taabo Start si aad isu diiwaangeliso.',
     addItem: 'Ku dar shay kale',
     itemName: 'Magaca shayga',
@@ -836,13 +851,14 @@ function getPackageItems() {
 function updateReceiverCallLink() {
   const link = document.getElementById('callReceiverLink');
   const inviteLink = document.getElementById('inviteReceiverLink');
+  const telegramInviteLink = document.getElementById('inviteTelegramLink');
   const phone = document.getElementById('receiverPhone')?.value.replace(/\s/g, '') || '';
-  if (!link || !inviteLink) return;
+  if (!link || !inviteLink || !telegramInviteLink) return;
   if (!/^(\+?251|0)?9\d{8}$/.test(phone)) {
     link.hidden = true;
     link.removeAttribute('href');
     inviteLink.hidden = true;
-    inviteLink.removeAttribute('href');
+    telegramInviteLink.hidden = true;
     return;
   }
   const digits = phone.replace(/\D/g, '');
@@ -851,8 +867,12 @@ function updateReceiverCallLink() {
     : `+251${digits.startsWith('0') ? digits.slice(1) : digits}`;
   link.href = `tel:${international}`;
   link.hidden = false;
-  inviteLink.href = `sms:${international}?body=${encodeURIComponent(t('smsInviteMessage'))}`;
   inviteLink.hidden = false;
+  const telegramShareUrl = new URL('https://t.me/share/url');
+  telegramShareUrl.searchParams.set('url', 'https://t.me/truest_et_bot');
+  telegramShareUrl.searchParams.set('text', t('smsInviteMessage'));
+  telegramInviteLink.href = telegramShareUrl.toString();
+  telegramInviteLink.hidden = false;
 }
 
 function updateProgress() {
@@ -1307,6 +1327,30 @@ function initForm() {
       updateReceiverCallLink();
     });
   }
+
+  document.getElementById('inviteReceiverLink')?.addEventListener('click', async (event) => {
+    event.preventDefault();
+    const message = t('smsInviteMessage');
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Trust Express',
+          text: message,
+          url: 'https://t.me/truest_et_bot',
+        });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(message);
+      showToast('inviteCopied');
+    } catch {
+      window.prompt(t('smsUnavailable'), message);
+    }
+  });
 
   /* ── Photo remove ── */
   const photoRemoveBtn = document.getElementById('photoRemove');
