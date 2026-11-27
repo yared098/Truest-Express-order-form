@@ -1001,6 +1001,16 @@ async function handleSubmit(e) {
   submitting = true;
   haptic('medium');
 
+  // Show visible loading feedback so the user knows something is happening
+  const formLoadingOverlay = document.getElementById('formLoadingOverlay');
+  if (formLoadingOverlay) {
+    formLoadingOverlay.hidden = false;
+    // reflow then show
+    void formLoadingOverlay.offsetWidth;
+    formLoadingOverlay.classList.add('visible');
+  }
+  showToast('creating');
+
   const mb = tg?.MainButton;
   mbState = 'loading';
   if (mb) {
@@ -1008,6 +1018,10 @@ async function handleSubmit(e) {
     mb.showProgress(true);
     mb.disable();
   }
+  // Disable form fields while submitting
+  form.querySelectorAll('input, textarea, button, select').forEach((el) => {
+    el.disabled = true;
+  });
 
   try {
     const res = await fetch(
@@ -1033,6 +1047,16 @@ async function handleSubmit(e) {
     const order = body.order ?? body.data?.order ?? body.data ?? body;
     showSuccess(order);
     haptic('success');
+
+    // Clean up loading state on success
+    const formLoadingOverlay = document.getElementById('formLoadingOverlay');
+    if (formLoadingOverlay) {
+      formLoadingOverlay.classList.remove('visible');
+      setTimeout(() => { formLoadingOverlay.hidden = true; }, 200);
+    }
+    form.querySelectorAll('input, textarea, button, select').forEach((el) => {
+      el.disabled = false;
+    });
   } catch (err) {
     submitting = false;
     mbState = 'submit';
@@ -1041,6 +1065,15 @@ async function handleSubmit(e) {
       mb.setText(t('createOrder'));
       mb.enable();
     }
+    const formLoadingOverlay = document.getElementById('formLoadingOverlay');
+    if (formLoadingOverlay) {
+      formLoadingOverlay.classList.remove('visible');
+      setTimeout(() => { formLoadingOverlay.hidden = true; }, 200);
+    }
+    // Re-enable form fields
+    form.querySelectorAll('input, textarea, button, select').forEach((el) => {
+      el.disabled = false;
+    });
     errorState = { key: null, vars: null };
     errorEl.textContent = err.message || t('errGeneric');
     errorEl.hidden = false;
