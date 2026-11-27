@@ -747,6 +747,15 @@ function initForm() {
   const copyBtn = document.getElementById('copyBtn');
   const mb = tg?.MainButton;
 
+  const syncSubmitButton = () => {
+    const canSubmit = !submitting;
+    if (mb) {
+      if (canSubmit) mb.enable();
+      else mb.disable();
+    }
+    if (fallbackBtn) fallbackBtn.disabled = !canSubmit;
+  };
+
   /* ── Location ── */
   locBtn.addEventListener('click', () => {
     haptic('light');
@@ -846,12 +855,25 @@ function initForm() {
   });
 
   /* ── MainButton ── */
+  const fallbackBtn = document.getElementById('formSubmitFallback');
   if (mb) {
     mbState = 'submit';
     mb.setText(t('createOrder'));
     mb.show();
-    mb.disable();
-    mb.onClick(() => form.requestSubmit());
+    mb.offClick();
+    // Use handleSubmit directly instead of form.requestSubmit() for broader
+    // compatibility with older Telegram WebViews that may not support requestSubmit().
+    mb.onClick(() => {
+      handleSubmit(new Event('submit', { cancelable: true }));
+    });
+  }
+
+  // Fallback HTML submit button (works even if Telegram MainButton has issues)
+  if (fallbackBtn) {
+    fallbackBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleSubmit(new Event('submit', { cancelable: true }));
+    });
   }
 
   // Clear field error on user input, validate + track progress
@@ -859,10 +881,9 @@ function initForm() {
     document.querySelectorAll('.field').forEach((f) => f.classList.remove('field-error'));
     if (e.target && e.target.id) validateField(e.target.id);
     updateProgress();
-    if (!mb) return;
-    if (form.checkValidity()) mb.enable();
-    else mb.disable();
+    syncSubmitButton();
   });
+  form.addEventListener('change', syncSubmitButton);
 
   // Auto-focus first field
   const firstField = document.getElementById('receiverName');
@@ -870,6 +891,7 @@ function initForm() {
 
   // Initial progress
   updateProgress();
+  syncSubmitButton();
 
   form.addEventListener('submit', handleSubmit);
 }

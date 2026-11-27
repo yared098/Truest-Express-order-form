@@ -474,6 +474,29 @@ a { color: var(--tg-link); text-decoration: none; }
 /* ── Phone hint ── */
 .phone-hint { font-size: 9px; color: var(--text-light); margin-top: 4px; padding-left: 40px; font-weight: 600; }
 
+/* ── Fallback submit button ── */
+.form-submit-fallback {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.form-submit-fallback:active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+.form-submit-fallback:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ── MainButton hint ── */
 .tg-main-button-hint {
   position: fixed; bottom: 0; left: 0; right: 0;
