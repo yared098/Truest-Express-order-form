@@ -4,12 +4,9 @@
    ═════════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Brand palette ── */
+  /* ── Green & White palette only ── */
   --brand: #16a34a;
-  --brand-600: #15803d;
-  --brand-glow: rgba(22, 163, 74, 0.35);
-  --accent: #f59e0b;
-  --accent-glow: rgba(245, 158, 11, 0.25);
+  --white: #ffffff;
 
   /* ── Telegram theme (overridden by JS) ── */
   --tg-bg: #f0fdf4;
@@ -23,25 +20,19 @@
   --bg: var(--tg-bg);
   --text: var(--tg-text);
   --text-light: var(--tg-hint);
-  --text-muted: #94a3b8;
-  --white: #ffffff;
-  --card-bg: rgba(255, 255, 255, 0.82);
-  --border: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.14);
-  --error: #dc2626;
-  --error-bg: rgba(220, 38, 38, 0.06);
-  --success: #16a34a;
+  --card-bg: var(--white);
+  --border: rgba(22, 163, 74, 0.16);
+  --border-strong: rgba(22, 163, 74, 0.25);
 
-  --radius: 24px;
-  --radius-md: 16px;
-  --radius-sm: 12px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.10);
-  --shadow-brand: 0 0 40px var(--brand-glow);
+  --radius: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(22, 163, 74, 0.08);
+  --shadow-md: 0 4px 12px rgba(22, 163, 74, 0.10);
+  --shadow-lg: 0 8px 24px rgba(22, 163, 74, 0.12);
 
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --transition: 0.3s var(--ease);
+  --transition: 0.2s var(--ease);
 }
 
 /* ───────── Reset ───────── */

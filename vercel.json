@@ -1,5 +1,14 @@
+
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -8,7 +17,10 @@
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org https://t.me"
         },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     },
     {
