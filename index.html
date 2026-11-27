@@ -129,18 +129,46 @@
             </div>
           </div>
 
-        <div class="field receiver-delivery-address" id="f-receiverAddress">
-          <label for="receiverAddress" data-i18n="deliveryAddress">Delivery address</label>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
-              <circle cx="12" cy="9" r="2.5"/>
-            </svg>
-            <input id="receiverAddress" name="receiverAddress" type="text" required
-              minlength="3" maxlength="255" placeholder="Enter receiver delivery address"
-              autocomplete="street-address" data-i18n-placeholder="deliveryAddressPlaceholder" />
+        <div class="receiver-location-method">
+          <div class="receiver-location-label" data-i18n="receiverLocationMethod">How will you provide the receiver location?</div>
+          <label class="receiver-location-option">
+            <input type="radio" name="receiverLocationMode" value="RECEIVER" checked />
+            <span class="receiver-location-option-copy">
+              <strong data-i18n="receiverWillShare">Receiver will share later</strong>
+              <small data-i18n="receiverWillShareHint">We will ask the receiver to send their location through @truest_et_bot.</small>
+            </span>
+          </label>
+          <label class="receiver-location-option">
+            <input type="radio" name="receiverLocationMode" value="SENDER_MAP" />
+            <span class="receiver-location-option-copy">
+              <strong data-i18n="senderChooseMap">I will choose on the map</strong>
+              <small data-i18n="senderChooseMapHint">Select the receiver’s pin now.</small>
+            </span>
+          </label>
+        </div>
+        <div id="receiverLocationLater" class="receiver-location-note" data-i18n="receiverWillShareHint">
+          We will ask the receiver to send their location through @truest_et_bot.
+        </div>
+        <div id="senderReceiverLocation" hidden>
+          <button type="button" class="receiver-map-open" id="receiverMapOpen" data-i18n="chooseReceiverMap">
+            Choose receiver location on map
+          </button>
+          <div class="receiver-map-status" id="receiverMapStatus" data-i18n="receiverMapNotSelected">
+            Choose the receiver’s pin on the map to continue.
           </div>
-          <div class="phone-hint receiver-address-hint" data-i18n="receiverAddressHint">Enter the receiver's destination address, not your pickup. Trust Express uses it to calculate delivery distance and price.</div>
+          <div class="field receiver-delivery-address" id="f-receiverAddress">
+            <label for="receiverAddress" data-i18n="deliveryAddress">Delivery address (optional)</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              <input id="receiverAddress" name="receiverAddress" type="text"
+                minlength="3" maxlength="255" placeholder="Enter receiver delivery address"
+                autocomplete="street-address" data-i18n-placeholder="deliveryAddressPlaceholder" />
+            </div>
+            <div class="phone-hint receiver-address-hint" data-i18n="receiverMapAddressHint">Optional: add a street address or landmark.</div>
+          </div>
         </div>
         </div>
         </section>
@@ -284,6 +312,24 @@
           </div>
         </div>
       </form>
+    </div>
+
+    <div class="receiver-map-modal" id="receiverMapModal" hidden>
+      <div class="receiver-map-backdrop" id="receiverMapBackdrop"></div>
+      <section class="receiver-map-dialog" role="dialog" aria-modal="true" aria-labelledby="receiverMapTitle">
+        <header class="receiver-map-header">
+          <div>
+            <h2 id="receiverMapTitle" data-i18n="mapPickerTitle">Select receiver location</h2>
+            <p data-i18n="mapPickerHint">Tap the map or drag the pin to the receiver’s exact location.</p>
+          </div>
+          <button type="button" id="receiverMapClose" class="receiver-map-close" aria-label="Close">×</button>
+        </header>
+        <div id="receiverMapCanvas" class="receiver-map-canvas"></div>
+        <div class="receiver-map-dialog-actions">
+          <button type="button" class="wizard-back" id="receiverMapCancel" data-i18n="mapCancel">Cancel</button>
+          <button type="button" class="wizard-next" id="receiverMapConfirm" data-i18n="mapConfirm">Use this location</button>
+        </div>
+      </section>
     </div>
 
     <div class="order-confirm" id="orderConfirm" hidden>

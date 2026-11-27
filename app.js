@@ -1,3 +1,15 @@
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
+
 const API_BASE = 'https://api.truestexpress.smrestaurant.com';
 const THEME_STORAGE_KEY = 'te_form_theme';
 const TELEGRAM_THEME_PROPERTIES = [
@@ -106,6 +118,22 @@ const I18N = {
     deliveryAddress: 'Delivery address',
     deliveryAddressPlaceholder: 'Enter receiver delivery address',
     receiverAddressHint: "Enter the receiver's precise destination address, not your pickup. Trust Express can use it to calculate delivery distance and price.",
+    receiverLocationMethod: 'How will you provide the receiver location?',
+    receiverWillShare: 'Receiver will share later',
+    receiverWillShareHint: 'We will ask the receiver to send their location through @truest_et_bot.',
+    senderChooseMap: 'I will choose on the map',
+    senderChooseMapHint: 'Select the receiver’s pin now.',
+    chooseReceiverMap: 'Choose receiver location on map',
+    receiverMapSelected: 'Receiver location selected',
+    receiverMapNotSelected: 'Choose the receiver’s pin on the map to continue.',
+    receiverMapAddressHint: 'Optional: add a street address or landmark.',
+    receiverAddressLookup: 'Finding the address for this pin…',
+    receiverAddressLookupFailed: 'Location saved, but we could not find a street address. You can enter it manually.',
+    mapPickerTitle: 'Select receiver location',
+    mapPickerHint: 'Tap the map or drag the pin to the receiver’s exact location.',
+    mapConfirm: 'Use this location',
+    mapCancel: 'Cancel',
+    errReceiverLocation: 'Select the receiver’s location on the map, or choose that the receiver will share it later.',
     package: 'Package',
     whatsInside: "What's inside the box?",
     description: 'Description',
@@ -204,6 +232,22 @@ const I18N = {
     deliveryAddress: 'የማድረሻ አድራሻ',
     deliveryAddressPlaceholder: 'የተቀባዩን የማድረሻ አድራሻ ያስገቡ',
     receiverAddressHint: 'የተቀባዩን ትክክለኛ መድረሻ ያስገቡ፤ ይህ ከመውሰጃ ቦታዎ የተለየ ነው። የርቀትና የማድረሻ ዋጋ ለማስላት ይረዳል።',
+    receiverLocationMethod: 'የተቀባዩን ቦታ እንዴት ያስገባሉ?',
+    receiverWillShare: 'ተቀባዩ በኋላ ያጋራል',
+    receiverWillShareHint: 'ተቀባዩ ቦታውን በ @truest_et_bot እንዲልክ እንጠይቀዋለን።',
+    senderChooseMap: 'በካርታ ላይ እመርጣለሁ',
+    senderChooseMapHint: 'የተቀባዩን ቦታ አሁን ይምረጡ።',
+    chooseReceiverMap: 'የተቀባዩን ቦታ በካርታ ላይ ይምረጡ',
+    receiverMapSelected: 'የተቀባዩ ቦታ ተመርጧል',
+    receiverMapNotSelected: 'ለመቀጠል የተቀባዩን ቦታ በካርታ ላይ ይምረጡ።',
+    receiverMapAddressHint: 'አማራጭ፦ የመንገድ አድራሻ ወይም ምልክት ያክሉ።',
+    receiverAddressLookup: 'የዚህን ቦታ አድራሻ በመፈለግ ላይ…',
+    receiverAddressLookupFailed: 'ቦታው ተቀምጧል፣ ግን አድራሻውን ማግኘት አልተቻለም። እራስዎ ማስገባት ይችላሉ።',
+    mapPickerTitle: 'የተቀባዩን ቦታ ይምረጡ',
+    mapPickerHint: 'ካርታውን ይንኩ ወይም ምልክቱን ወደ ትክክለኛው ቦታ ይጎትቱ።',
+    mapConfirm: 'ይህን ቦታ ተጠቀም',
+    mapCancel: 'ይቅር',
+    errReceiverLocation: 'በካርታ ላይ ቦታ ይምረጡ ወይም ተቀባዩ በኋላ እንዲያጋራ ይምረጡ።',
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ተቀባዩን ደውል',
     inviteBySms: 'በSMS ጋብዝ',
@@ -302,6 +346,22 @@ const I18N = {
     deliveryAddress: 'Teessoo geessuu',
     deliveryAddressPlaceholder: 'Teessoo fudhatamaa galchi',
     receiverAddressHint: 'Teessoo dhumaa fudhatamaa sirrii galchi; kun bakka fudhatama kee irraa adda. Fageenyaa fi gatii geessuu shallaguuf gargaara.',
+    receiverLocationMethod: 'Bakka fudhatamaa akkamitti galchita?',
+    receiverWillShare: 'Fudhatamaan booda qooda',
+    receiverWillShareHint: 'Fudhatamaan bakka isaa @truest_et_bot irratti akka ergu gaafanna.',
+    senderChooseMap: 'Ani kaartaa irratti filadha',
+    senderChooseMapHint: 'Bakka fudhatamaa amma filadhu.',
+    chooseReceiverMap: 'Bakka fudhatamaa kaartaa irratti filadhu',
+    receiverMapSelected: 'Bakka fudhatamaa filatameera',
+    receiverMapNotSelected: 'Itti fufuuf bakka fudhatamaa kaartaa irratti filadhu.',
+    receiverMapAddressHint: 'Filannoo: teessoo daandii ykn mallattoo dabali.',
+    receiverAddressLookup: 'Teessoo bakka kanaa barbaadaa jira…',
+    receiverAddressLookupFailed: 'Bakki kuufameera, garuu teessoo argachuu hin dandeenye. Ati ofii keetiin galchuu dandeessa.',
+    mapPickerTitle: 'Bakka fudhatamaa filadhu',
+    mapPickerHint: 'Kaartaa tuqi ykn mallattoo bakka sirrii irratti harkisi.',
+    mapConfirm: 'Bakka kana fayyadami',
+    mapCancel: 'Dhiisi',
+    errReceiverLocation: 'Bakka fudhatamaa kaartaa irratti filadhu ykn fudhatamaan booda akka qoodu filadhu.',
     joinBot: 'Bani @truest_et_bot',
     callReceiver: 'Fudhatamaa bilbili',
     inviteBySms: 'SMSn affeeri',
@@ -400,6 +460,22 @@ const I18N = {
     deliveryAddress: 'ኣድራሻ መብጽሒ',
     deliveryAddressPlaceholder: 'ኣድራሻ መብጽሒ ተቐባሊ ኣእቱ',
     receiverAddressHint: 'ትኽክለኛ ናይ ተቐባሊ መድረሻ ኣእቱ፤ እዚ ካብ ቦታ ምውሳድ ፍሉይ እዩ። ርሕቀትን ዋጋን ንምሕሳብ ይሕግዝ።',
+    receiverLocationMethod: 'ናይ ተቐባሊ ቦታ ብኸመይ ክትህብ ኢኻ?',
+    receiverWillShare: 'ተቐባሊ ድሒሩ ከካፍል እዩ',
+    receiverWillShareHint: 'ነቲ ተቐባሊ ቦታኡ ብ @truest_et_bot ክልእኽ ክንሓቶ ኢና።',
+    senderChooseMap: 'ኣነ ኣብ ካርታ ክመርጽ እየ',
+    senderChooseMapHint: 'ናይ ተቐባሊ ቦታ ሕጂ ምረጽ።',
+    chooseReceiverMap: 'ናይ ተቐባሊ ቦታ ኣብ ካርታ ምረጽ',
+    receiverMapSelected: 'ናይ ተቐባሊ ቦታ ተመሪጹ',
+    receiverMapNotSelected: 'ንምቕጻል ናይ ተቐባሊ ቦታ ኣብ ካርታ ምረጽ።',
+    receiverMapAddressHint: 'ኣማራጺ፦ ናይ ጎደና ኣድራሻ ወይ መለለዪ ቦታ ወስኽ።',
+    receiverAddressLookup: 'ናይዚ ቦታ ኣድራሻ ይድለ ኣሎ…',
+    receiverAddressLookupFailed: 'ቦታ ተቐሚጡ ኣሎ፣ ግን ኣድራሻ ክንረክብ ኣይከኣልናን። ባዕልኻ ከተእትዎ ትኽእል።',
+    mapPickerTitle: 'ናይ ተቐባሊ ቦታ ምረጽ',
+    mapPickerHint: 'ኣብ ካርታ ጠውቕ ወይ ምልክት ናብቲ ትኽክለኛ ቦታ ጎትት።',
+    mapConfirm: 'ነዚ ቦታ ተጠቐም',
+    mapCancel: 'ሰርዝ',
+    errReceiverLocation: 'ኣብ ካርታ ቦታ ምረጽ ወይ ተቐባሊ ድሒሩ ክካፍል ምረጽ።',
     joinBot: 'ክፈት @truest_et_bot',
     callReceiver: 'ንተቐባሊ ደውል',
     inviteBySms: 'ብSMS ዓድም',
@@ -497,6 +573,22 @@ const I18N = {
     deliveryAddress: 'Cinwaanka gaarsiinta',
     deliveryAddressPlaceholder: 'Geli cinwaanka qaataha',
     receiverAddressHint: 'Geli goobta saxda ah ee qaataha, kana duwan goobta laga qaadayo. Waxay ka caawinaysaa xisaabinta masaafada iyo qiimaha.',
+    receiverLocationMethod: 'Sidee loo bixinayaa goobta qaataha?',
+    receiverWillShare: 'Qaataha ayaa dambe wadaagaya',
+    receiverWillShareHint: 'Waxaan qaataha ka codsan doonnaa inuu goobtiisa ku soo diro @truest_et_bot.',
+    senderChooseMap: 'Aniga ayaa khariidadda ka dooranaya',
+    senderChooseMapHint: 'Hadda dooro goobta qaataha.',
+    chooseReceiverMap: 'Khariidadda ka dooro goobta qaataha',
+    receiverMapSelected: 'Goobta qaataha waa la doortay',
+    receiverMapNotSelected: 'Si aad u sii waddo, khariidadda ka dooro goobta qaataha.',
+    receiverMapAddressHint: 'Ikhtiyaari: ku dar cinwaan waddo ama calaamad goob.',
+    receiverAddressLookup: 'Cinwaanka goobtan ayaa la raadinayaa…',
+    receiverAddressLookupFailed: 'Goobta waa la kaydiyay, balse cinwaanka lama helin. Adigu gacanta ku geli.',
+    mapPickerTitle: 'Dooro goobta qaataha',
+    mapPickerHint: 'Taabo khariidadda ama jiid calaamadda goobta saxda ah.',
+    mapConfirm: 'Isticmaal goobtan',
+    mapCancel: 'Jooji',
+    errReceiverLocation: 'Khariidadda ka dooro goobta ama dooro in qaatahu dambe wadaagi doono.',
     joinBot: 'Fur @truest_et_bot',
     callReceiver: 'Wac qaataha',
     inviteBySms: 'SMS ku casuum',
@@ -737,6 +829,14 @@ const orderConfirmBackdrop = document.getElementById('orderConfirmBackdrop');
 // ═════════════════════════════════════════════════════════════════════════════════════
 let senderLat = null;
 let senderLng = null;
+let receiverLat = null;
+let receiverLng = null;
+let mapSelectionLat = null;
+let mapSelectionLng = null;
+let receiverMap = null;
+let receiverMapMarker = null;
+let receiverMapPlace = '';
+let receiverAddressLookupState = null;
 let uploadedPhotoUrl = null;
 let submitting = false;
 let orderConfirmed = false;
@@ -768,11 +868,114 @@ function fieldHasValue(id) {
 function updateCardCompletion() {
   formState.receiver = fieldHasValue('receiverName') &&
     fieldHasValue('receiverPhone') &&
-    fieldHasValue('receiverAddress');
+    (getReceiverLocationMode() === 'RECEIVER' ||
+      (receiverLat != null && receiverLng != null));
   const items = getPackageItems();
   formState.package = items.length > 0 && items.every((item) => item.name.length >= 2);
   formState.location = (senderLat != null && senderLng != null) || fieldHasValue('senderAddress');
   formState.options = currentWizardStep > WIZARD_STEPS.length;
+}
+
+function getReceiverLocationMode() {
+  return document.querySelector('input[name="receiverLocationMode"]:checked')?.value || 'RECEIVER';
+}
+
+function updateReceiverLocationUI() {
+  const isSenderMap = getReceiverLocationMode() === 'SENDER_MAP';
+  const laterNote = document.getElementById('receiverLocationLater');
+  const senderLocation = document.getElementById('senderReceiverLocation');
+  const mapStatus = document.getElementById('receiverMapStatus');
+  if (laterNote) laterNote.hidden = isSenderMap;
+  if (senderLocation) senderLocation.hidden = !isSenderMap;
+  if (!mapStatus) return;
+  mapStatus.classList.toggle('selected', receiverLat != null && receiverLng != null);
+  mapStatus.classList.toggle('error', receiverAddressLookupState === 'failed');
+  if (receiverLat == null || receiverLng == null) {
+    mapStatus.textContent = t('receiverMapNotSelected');
+  } else if (receiverAddressLookupState === 'loading') {
+    mapStatus.textContent = t('receiverAddressLookup');
+  } else if (receiverAddressLookupState === 'failed') {
+    mapStatus.textContent = `${t('receiverMapSelected')}: ${receiverLat.toFixed(5)}, ${receiverLng.toFixed(5)}. ${t('receiverAddressLookupFailed')}`;
+  } else {
+    const place = receiverMapPlace ? ` · ${receiverMapPlace}` : '';
+    mapStatus.textContent = `${t('receiverMapSelected')}: ${receiverLat.toFixed(5)}, ${receiverLng.toFixed(5)}${place}`;
+  }
+}
+
+async function lookupReceiverAddress(lat, lng) {
+  const url = new URL('https://nominatim.openstreetmap.org/reverse');
+  url.searchParams.set('format', 'jsonv2');
+  url.searchParams.set('lat', String(lat));
+  url.searchParams.set('lon', String(lng));
+  url.searchParams.set('zoom', '18');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('accept-language', currentLang);
+  const response = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Address lookup failed: HTTP ${response.status}`);
+  const result = await response.json();
+  const address = result.address || {};
+  const parts = [
+    address.road,
+    address.neighbourhood || address.suburb || address.quarter,
+    address.city || address.town || address.village || address.municipality,
+    address.state,
+  ].filter((part, index, list) => part && list.indexOf(part) === index);
+  const label = (parts.join(', ') || result.display_name)?.slice(0, 255);
+  if (!label) throw new Error('Address lookup returned no place name');
+  return label;
+}
+
+function setMapSelection(latlng) {
+  mapSelectionLat = latlng.lat;
+  mapSelectionLng = latlng.lng;
+  if (receiverMapMarker) {
+    receiverMapMarker.setLatLng(latlng);
+  } else {
+    receiverMapMarker = L.marker(latlng, { draggable: true }).addTo(receiverMap);
+    receiverMapMarker.on('dragend', () => {
+      const markerLatLng = receiverMapMarker.getLatLng();
+      mapSelectionLat = markerLatLng.lat;
+      mapSelectionLng = markerLatLng.lng;
+    });
+  }
+}
+
+function openReceiverMap() {
+  const modal = document.getElementById('receiverMapModal');
+  modal.hidden = false;
+  mapSelectionLat = receiverLat;
+  mapSelectionLng = receiverLng;
+  window.requestAnimationFrame(() => {
+    if (!receiverMap) {
+      receiverMap = L.map('receiverMapCanvas').setView([9.03, 38.74], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(receiverMap);
+      receiverMap.on('click', (event) => setMapSelection(event.latlng));
+    }
+
+    if (mapSelectionLat != null && mapSelectionLng != null) {
+      const point = [mapSelectionLat, mapSelectionLng];
+      receiverMap.setView(point, Math.max(receiverMap.getZoom(), 15));
+      setMapSelection({ lat: mapSelectionLat, lng: mapSelectionLng });
+    } else {
+      receiverMap.setView([9.03, 38.74], 12);
+      if (receiverMapMarker) {
+        receiverMap.removeLayer(receiverMapMarker);
+        receiverMapMarker = null;
+      }
+    }
+    receiverMap.invalidateSize();
+  });
+  document.getElementById('receiverMapConfirm').focus();
+}
+
+function closeReceiverMap() {
+  document.getElementById('receiverMapModal').hidden = true;
 }
 
 function addPackageItem() {
@@ -909,6 +1112,9 @@ function updateWizardNavigation() {
   if (backButton) backButton.hidden = isFirstStep;
   if (nextButton) nextButton.hidden = isLastStep;
   if (submitButton) submitButton.hidden = !isLastStep;
+  const addressLookupPending = receiverAddressLookupState === 'loading';
+  if (nextButton) nextButton.disabled = addressLookupPending;
+  if (submitButton) submitButton.disabled = addressLookupPending;
 
   tg?.MainButton?.hide();
   mbState = isLastStep ? 'submit' : 'next';
@@ -935,7 +1141,6 @@ function validateWizardStep() {
   if (currentWizardStep === 1) {
     const name = document.getElementById('receiverName').value.trim();
     const phone = document.getElementById('receiverPhone').value.replace(/\s/g, '');
-    const address = document.getElementById('receiverAddress').value.trim();
     if (name.length < 2) {
       showErrorKey('errName');
       return false;
@@ -944,8 +1149,14 @@ function validateWizardStep() {
       showErrorKey('errPhone');
       return false;
     }
-    if (address.length < 3) {
+    const address = document.getElementById('receiverAddress').value.trim();
+    if (address && address.length < 3) {
       showErrorKey('errDeliveryAddress');
+      return false;
+    }
+    if (getReceiverLocationMode() === 'SENDER_MAP' &&
+        (receiverLat == null || receiverLng == null)) {
+      showErrorKey('errReceiverLocation');
       return false;
     }
   }
@@ -1060,6 +1271,7 @@ function applyTranslations() {
   updatePhotoName();
   updatePackageItemTranslations();
   updateReceiverCallLink();
+  updateReceiverLocationUI();
   updateErrorUI();
   updateSuccessUI();
   updateMainButton();
@@ -1224,6 +1436,56 @@ function initForm() {
   const mb = tg?.MainButton;
   mb?.hide();
   const packageItems = document.getElementById('packageItems');
+  document.querySelectorAll('input[name="receiverLocationMode"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      updateReceiverLocationUI();
+      updateProgress();
+    });
+  });
+  document.getElementById('receiverMapOpen')?.addEventListener('click', openReceiverMap);
+  document.getElementById('receiverMapCancel')?.addEventListener('click', closeReceiverMap);
+  document.getElementById('receiverMapClose')?.addEventListener('click', closeReceiverMap);
+  document.getElementById('receiverMapBackdrop')?.addEventListener('click', closeReceiverMap);
+  document.getElementById('receiverMapConfirm')?.addEventListener('click', async (event) => {
+    if (mapSelectionLat == null || mapSelectionLng == null) {
+      const mapStatus = document.getElementById('receiverMapStatus');
+      mapStatus.textContent = t('receiverMapNotSelected');
+      mapStatus.classList.add('error');
+      return;
+    }
+
+    receiverLat = mapSelectionLat;
+    receiverLng = mapSelectionLng;
+    receiverAddressLookupState = 'loading';
+    receiverMapPlace = '';
+    updateReceiverLocationUI();
+    updateProgress();
+    const confirmButton = event.currentTarget;
+    confirmButton.disabled = true;
+    confirmButton.textContent = t('receiverAddressLookup');
+
+    try {
+      receiverMapPlace = await lookupReceiverAddress(receiverLat, receiverLng);
+      const addressInput = document.getElementById('receiverAddress');
+      addressInput.value = receiverMapPlace;
+      addressInput.dispatchEvent(new Event('input', { bubbles: true }));
+      receiverAddressLookupState = 'success';
+    } catch (error) {
+      console.warn('Could not resolve the receiver map pin to an address.', error);
+      receiverAddressLookupState = 'failed';
+    } finally {
+      confirmButton.disabled = false;
+      confirmButton.textContent = t('mapConfirm');
+      updateReceiverLocationUI();
+      updateProgress();
+      closeReceiverMap();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!document.getElementById('receiverMapModal').hidden && event.key === 'Escape') {
+      closeReceiverMap();
+    }
+  });
   document.getElementById('wizardBack')?.addEventListener('click', () => {
     haptic('selection');
     setWizardStep(currentWizardStep - 1);
@@ -1402,6 +1664,7 @@ function initForm() {
     document.querySelectorAll('.field').forEach((f) => f.classList.remove('field-error'));
     if (e.target && e.target.id) validateField(e.target.id);
     updateProgress();
+    updateReceiverLocationUI();
     syncSubmitButton();
   });
   form.addEventListener('change', syncSubmitButton);
@@ -1515,6 +1778,7 @@ async function handleSubmit(e) {
   const receiverName = String(data.receiverName ?? '').trim();
   const receiverPhone = String(data.receiverPhone ?? '').replace(/\s/g, '');
   const receiverAddress = String(data.receiverAddress ?? '').trim();
+  const receiverLocationMode = String(data.receiverLocationMode ?? 'RECEIVER');
   const items = getPackageItems();
   const itemDescription = items.map((item) => item.name).join(', ');
   const weighedItems = items.filter((item) => item.weightKg != null);
@@ -1527,8 +1791,12 @@ async function handleSubmit(e) {
   if (!/^(\+?251|0)?9\d{8}$/.test(receiverPhone)) {
     return showErrorKey('errPhone');
   }
-  if (receiverAddress.length < 3) {
+  if (receiverAddress && receiverAddress.length < 3) {
     return showErrorKey('errDeliveryAddress');
+  }
+  if (receiverLocationMode === 'SENDER_MAP' &&
+      (receiverLat == null || receiverLng == null)) {
+    return showErrorKey('errReceiverLocation');
   }
   if (!senderAddress && (senderLat == null || senderLng == null)) {
     return showErrorKey('errPickupLocation');
@@ -1548,7 +1816,11 @@ async function handleSubmit(e) {
   const payload = {
     receiverName,
     receiverPhone,
-    receiverAddress,
+    receiverLocationSource: receiverLocationMode,
+    ...(receiverAddress ? { receiverAddress } : {}),
+    ...(receiverLocationMode === 'SENDER_MAP'
+      ? { receiverLat, receiverLng }
+      : {}),
     itemDescription,
     items: items.map((item) => ({
       name: item.name,
@@ -1697,6 +1969,7 @@ const FIELD_FOR_ERROR = {
   errName: 'receiverName',
   errPhone: 'receiverPhone',
   errDeliveryAddress: 'receiverAddress',
+  errReceiverLocation: 'receiverMapOpen',
   errPickupLocation: 'senderAddress',
   errItem: 'packageItems',
   errWeight: 'packageItems',
